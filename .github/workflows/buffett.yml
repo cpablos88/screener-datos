@@ -1,19 +1,30 @@
 name: Screener Buffett
 
-# Horas en UTC. Objetivo: datos listos antes de las 23:30 de Madrid, cuando la tarea
-# programada de Claude escribe el informe. Va separado del workflow de datos del
-# screener de entradas y salidas (que corre a las :25/:50/:20/:40/:10) para no
-# pedir datos a Yahoo a la vez.
+# Objetivo: datos listos antes de las 12:45 de Madrid, cuando la tarea programada de
+# Claude escribe el informe (de martes a sábado).
 #
+# Disparador principal: al terminar bien «Datos diarios del screener» (workflow_run).
+# Desde diciembre de 2026 GitHub lanza los cron con muchas horas de retraso (el de las
+# 20:35 llegaba hacia las 10:35 del día siguiente), mientras que el workflow de datos
+# suele terminar de madrugada. Así este va justo detrás: no depende de su propio cron
+# y nunca pide datos a Yahoo a la vez que el otro.
+#
+# Respaldo, horas en UTC (por si el workflow de datos falla):
 #  17:05          precarga: SEC, histórico mensual y analistas (lo lento, 15–25 min)
 #  20:35 / 21:35  cálculo tras el cierre (verano / invierno): solo precios, 3–5 min.
 #                 El script descarta la vela del día hasta las 16:20 de Nueva York,
 #                 así que la ejecución que llega antes del cierre no hace nada.
-#  21:55          reintento antes de las 23:30 de Madrid
+#  21:55          reintento
 #  02:30          último reintento (por si todo falló)
 #
-# Si la sesión ya está calculada y buffett/revisiones.csv no ha cambiado, no hace nada.
+# Si la sesión ya está calculada y buffett/revisiones.csv no ha cambiado, no hace nada
+# (unos 30 segundos), así que las ejecuciones de más son inocuas. Si el cálculo llega
+# antes que la precarga del día, descarga él mismo los datos de analistas (unos 8 min).
 on:
+  workflow_run:
+    workflows: ['Datos diarios del screener']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '5 17 * * 1-5'
     - cron: '35 20 * * 1-5'
@@ -43,6 +54,8 @@ concurrency:
 
 jobs:
   screener:
+    # Tras el workflow de datos, solo si terminó bien.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
