@@ -409,8 +409,14 @@ def aaii():
 # ---------------------------------------------------------------- cálculo de series
 def construir():
     S = {}
-    f = con_limite(lambda: fred(['BAMLH0A0HYM2', 'BAMLH0A3HYC', 'BAMLH0A1HYBB', 'BAMLC0A0CM', 'T10Y2Y', 'T10Y3M',
-                                 'NFCI', 'ICSA', 'SAHMREALTIME', 'VIXCLS', 'VXVCLS']), 300, 'FRED')
+    if os.environ.get('FRED_API_KEY', '').strip():
+        f = con_limite(lambda: fred(['BAMLH0A0HYM2', 'BAMLH0A3HYC', 'BAMLH0A1HYBB', 'BAMLC0A0CM', 'T10Y2Y', 'T10Y3M',
+                                     'NFCI', 'ICSA', 'SAHMREALTIME', 'VIXCLS', 'VXVCLS']), 300, 'FRED')
+    else:
+        # Sin clave, FRED no responde a GitHub: los diferenciales de crédito, los subsidios y el NFCI los lee
+        # online la tarea semanal de Claude (últimas 5 observaciones) y va acumulando la historia en el panel.
+        log('FRED: sin clave, se omite (lo completa la tarea semanal)')
+        f = {}
     # respaldos si FRED no respondió
     if 'T10Y2Y' not in f or 'T10Y3M' not in f:
         t = con_limite(tesoro, 120, 'Tesoro de EE. UU.')
