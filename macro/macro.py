@@ -25,6 +25,7 @@ import io
 import json
 import math
 import os
+import signal
 import sys
 import time
 from zoneinfo import ZoneInfo
@@ -44,8 +45,34 @@ HOY = dt.datetime.now(NY).date()
 ERRORES = []
 
 
+T0 = time.time()
+
+
 def log(*a):
-    print(*a, flush=True)
+    print(f'[{time.time() - T0:6.0f}s]', *a, flush=True)
+
+
+class Tiempo(Exception):
+    pass
+
+
+def con_limite(fn, segundos, nombre, defecto=None):
+    """Ejecuta fn() con un límite de tiempo (SIGALRM). Si se pasa, lo registra como fallo."""
+    def _alarma(signum, frame):
+        raise Tiempo(f'más de {segundos} s')
+    viejo = signal.signal(signal.SIGALRM, _alarma)
+    signal.alarm(segundos)
+    try:
+        log('Empieza', nombre)
+        r = fn()
+        log('Termina', nombre)
+        return r
+    except Exception as e:  # noqa: BLE001
+        fallo(nombre, e)
+        return {} if defecto is None else defecto
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, viejo)
 
 
 def fallo(fuente, e):
@@ -132,25 +159,104 @@ def limpia(s):
 
 
 def fred(ids, desde='2015-01-01'):
-    """Descarga varias series de FRED. Devuelve {id: Series}."""
+    """Descarga series de FRED. Con FRED_API_KEY usa la API oficial; si no, el CSV público.
+
+    Desde algunos servidores en la nube el CSV público no responde: si las dos primeras series
+    fallan por todas las vías, se deja de intentar y se avisa (la tarea lo dirá en el informe).
+    """
     out = {}
+    clave = os.environ.get('FRED_API_KEY', '').strip()
+    vias = []
+    if clave:
+        vias.append(('api', None))
+    vias += [('csv', {}), ('csv', {'User-Agent': 'curl/8.5.0'}), ('csv', UA)]
+    seguidos = 0
     for sid in ids:
-        url = f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={desde}'
-        for intento in range(3):
+        ok = False
+        for via, cab in vias:
             try:
-                r = requests.get(url, headers=UA, timeout=40)
-                r.raise_for_status()
-                df = pd.read_csv(io.StringIO(r.text))
-                col_fecha = df.columns[0]
-                s = pd.Series(pd.to_numeric(df[sid], errors='coerce').values, index=pd.to_datetime(df[col_fecha]))
-                out[sid] = limpia(s)
-                log(f'FRED {sid}: {len(out[sid])} datos, último {out[sid].index[-1].date()}')
+                if via == 'api':
+                    r = requests.get('https://api.stlouisfed.org/fred/series/observations',
+                                     params={'series_id': sid, 'api_key': clave, 'file_type': 'json',
+                                             'observation_start': desde}, timeout=(10, 30))
+                    r.raise_for_status()
+                    obs = r.json()['observations']
+                    s = pd.Series([o['value'] for o in obs], index=pd.to_datetime([o['date'] for o in obs]))
+                else:
+                    r = requests.get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={desde}',
+                                     headers=cab, timeout=(8, 20))
+                    r.raise_for_status()
+                    df = pd.read_csv(io.StringIO(r.text))
+                    s = pd.Series(df[sid].values, index=pd.to_datetime(df[df.columns[0]]))
+                s = limpia(s)
+                if s.empty:
+                    raise ValueError('serie vacía')
+                out[sid] = s
+                log(f'FRED {sid} ({via}{" " + cab.get("User-Agent", "requests")[:8] if cab is not None else ""}): '
+                    f'{len(s)} datos, último {s.index[-1].date()}')
+                vias = [(via, cab)] + [v for v in vias if v != (via, cab)]   # la que funciona, primero
+                ok = True
                 break
             except Exception as e:  # noqa: BLE001
-                if intento == 2:
-                    fallo(f'FRED {sid}', e)
-                time.sleep(3)
+                log(f'  FRED {sid} vía {via} falló: {type(e).__name__}')
+        if ok:
+            seguidos = 0
+        else:
+            fallo(f'FRED {sid}', RuntimeError('ninguna vía respondió'))
+            seguidos += 1
+            if seguidos >= 2 and not out:
+                fallo('FRED', RuntimeError('no responde desde este servidor: se omiten el resto de series '
+                                           '(añade el secreto FRED_API_KEY al repositorio)'))
+                break
     return out
+
+
+def tesoro():
+    """Curva de tipos del Tesoro de EE. UU. (se publica el mismo día). Devuelve t10y2y y t10y3m."""
+    partes = []
+    for ano in range(HOY.year - 3, HOY.year + 1):
+        url = ('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/'
+               f'{ano}/all?type=daily_treasury_yield_curve&field_tdr_date_value={ano}&page&_format=csv')
+        try:
+            r = requests.get(url, headers=UA, timeout=(10, 30))
+            r.raise_for_status()
+            partes.append(pd.read_csv(io.StringIO(r.text)))
+        except Exception as e:  # noqa: BLE001
+            fallo(f'Tesoro {ano}', e)
+    if not partes:
+        return {}
+    df = pd.concat(partes)
+    df.index = pd.to_datetime(df['Date'])
+    out = {'t10y2y': limpia(df['10 Yr'] - df['2 Yr']), 't10y3m': limpia(df['10 Yr'] - df['3 Mo'])}
+    log(f"Tesoro: {len(out['t10y2y'])} datos, último {out['t10y2y'].index[-1].date()}")
+    return out
+
+
+def chicago_nfci():
+    r = requests.get('https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-csv.csv',
+                     headers=UA, timeout=(10, 30))
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text))
+    col_f = [c for c in df.columns if 'week' in c.lower() or 'date' in c.lower()][0]
+    s = limpia(pd.Series(df['NFCI'].values, index=pd.to_datetime(df[col_f])))
+    log(f'NFCI (Fed de Chicago): {len(s)} datos, último {s.index[-1].date()}')
+    return {'nfci': s}
+
+
+def bls_sahm():
+    """Regla de Sahm calculada con la tasa de paro de la BLS (si FRED no responde)."""
+    hoy = HOY.year
+    r = requests.post('https://api.bls.gov/publicAPI/v1/timeseries/data/',
+                      json={'seriesid': ['LNS14000000'], 'startyear': str(hoy - 2), 'endyear': str(hoy)},
+                      headers={'Content-type': 'application/json'}, timeout=(10, 30))
+    datos = r.json()['Results']['series'][0]['data']
+    filas = [(pd.Timestamp(int(d['year']), int(d['period'][1:]), 1), float(d['value']))
+             for d in datos if d['period'].startswith('M') and d['period'] != 'M13']
+    u = limpia(pd.Series([v for _, v in filas], index=[f for f, _ in filas]))
+    m3 = u.rolling(3).mean()
+    sahm = (m3 - m3.shift(1).rolling(12).min()).dropna()
+    log(f'Sahm (BLS): {len(sahm)} datos, último {sahm.index[-1].date()}')
+    return {'sahm': sahm}
 
 
 def yahoo(tickers, period='4y'):
@@ -158,7 +264,7 @@ def yahoo(tickers, period='4y'):
     out = {}
     try:
         df = yf.download(tickers, period=period, interval='1d', auto_adjust=True, progress=False,
-                         group_by='column', threads=True)
+                         group_by='column', threads=True, timeout=30)
         close = df['Close'] if isinstance(df.columns, pd.MultiIndex) else df[['Close']].rename(columns={'Close': tickers[0]})
         for t in tickers:
             if t in close.columns:
@@ -201,8 +307,8 @@ def amplitud():
         lote = tick[i:i + 100]
         for intento in range(2):
             try:
-                df = yf.download(lote, period='4y', interval='1d', auto_adjust=True, progress=False,
-                                 group_by='column', threads=True)
+                df = yf.download(lote, period='3y', interval='1d', auto_adjust=True, progress=False,
+                                 group_by='column', threads=True, timeout=30)
                 closes.append(df['Close'])
                 break
             except Exception as e:  # noqa: BLE001
@@ -223,16 +329,17 @@ def amplitud():
     c = c[validos >= 0.8 * c.shape[1]]
     log(f'Amplitud: {c.shape[1]} componentes, {c.shape[0]} sesiones, última {c.index[-1].date()}')
     ma200 = c.rolling(200, min_periods=200).mean()
-    sobre = (c > ma200).where(ma200.notna())
-    pct200 = (sobre.sum(axis=1) / sobre.notna().sum(axis=1) * 100).where(sobre.notna().sum(axis=1) > 300)
+    sobre = (c > ma200).astype(float).where(ma200.notna())
+    n200 = sobre.notna().sum(axis=1).astype(float)
+    pct200 = (sobre.sum(axis=1) / n200.where(n200 > 300) * 100)
     ret = c.pct_change(fill_method=None)
-    adv = (ret > 0).sum(axis=1)
-    dec = (ret < 0).sum(axis=1)
+    adv = (ret > 0).astype(float).sum(axis=1)
+    dec = (ret < 0).astype(float).sum(axis=1)
     ad = (adv - dec).iloc[1:].cumsum()
     mx = c.rolling(252, min_periods=240).max()
     mn = c.rolling(252, min_periods=240).min()
-    nh = (c >= mx).where(mx.notna()).sum(axis=1)
-    nl = (c <= mn).where(mn.notna()).sum(axis=1)
+    nh = (c >= mx).astype(float).where(mx.notna()).sum(axis=1)
+    nl = (c <= mn).astype(float).where(mn.notna()).sum(axis=1)
     nhnl = (nh - nl).where(mx.notna().sum(axis=1) > 300).rolling(10).mean()
     return {'sp_200': pct200.dropna(), 'ad_line': ad.dropna(), 'nh_nl': nhnl.dropna(),
             'nh': nh.where(mx.notna().sum(axis=1) > 300).dropna(), 'nl': nl.where(mx.notna().sum(axis=1) > 300).dropna()}
@@ -273,7 +380,7 @@ def aaii():
     try:
         r = requests.get('https://www.aaii.com/files/surveys/sentiment.xls', headers=UA, timeout=30)
         r.raise_for_status()
-        df = pd.read_excel(io.BytesIO(r.content), header=None, engine='xlrd')
+        df = pd.read_excel(io.BytesIO(r.content), header=None, engine='xlrd')  # noqa
         filas = []
         for _, row in df.iterrows():
             f = row.iloc[0]
@@ -297,8 +404,23 @@ def aaii():
 # ---------------------------------------------------------------- cálculo de series
 def construir():
     S = {}
-    f = fred(['BAMLH0A0HYM2', 'BAMLH0A3HYC', 'BAMLH0A1HYBB', 'BAMLC0A0CM', 'T10Y2Y', 'T10Y3M',
-              'NFCI', 'ICSA', 'SAHMREALTIME', 'VIXCLS', 'VXVCLS'])
+    f = con_limite(lambda: fred(['BAMLH0A0HYM2', 'BAMLH0A3HYC', 'BAMLH0A1HYBB', 'BAMLC0A0CM', 'T10Y2Y', 'T10Y3M',
+                                 'NFCI', 'ICSA', 'SAHMREALTIME', 'VIXCLS', 'VXVCLS']), 300, 'FRED')
+    # respaldos si FRED no respondió
+    if 'T10Y2Y' not in f or 'T10Y3M' not in f:
+        t = con_limite(tesoro, 120, 'Tesoro de EE. UU.')
+        if 'T10Y2Y' not in f and 't10y2y' in t:
+            f['T10Y2Y'] = t['t10y2y']
+        if 'T10Y3M' not in f and 't10y3m' in t:
+            f['T10Y3M'] = t['t10y3m']
+    if 'NFCI' not in f:
+        n = con_limite(chicago_nfci, 60, 'NFCI Fed de Chicago')
+        if 'nfci' in n:
+            f['NFCI'] = n['nfci']
+    if 'SAHMREALTIME' not in f:
+        b = con_limite(bls_sahm, 60, 'Sahm con BLS')
+        if 'sahm' in b:
+            f['SAHMREALTIME'] = b['sahm']
     if 'BAMLH0A0HYM2' in f:
         S['hy'] = f['BAMLH0A0HYM2']
     if 'BAMLH0A3HYC' in f and 'BAMLH0A1HYBB' in f:
@@ -313,8 +435,8 @@ def construir():
         S['icsa_sem'] = f['ICSA'] / 1000
         S['icsa'] = (f['ICSA'] / 1000).rolling(4).mean().dropna()
 
-    y = yahoo(['^GSPC', '^NDX', '^VIX', '^VIX3M', '^SOX', 'DX-Y.NYB', 'HG=F', 'GC=F',
-               'XLY', 'XLP', 'RSP', 'SPY', 'IWM', 'IYT'])
+    y = con_limite(lambda: yahoo(['^GSPC', '^NDX', '^VIX', '^VIX3M', '^SOX', 'DX-Y.NYB', 'HG=F', 'GC=F',
+                                  'XLY', 'XLP', 'RSP', 'SPY', 'IWM', 'IYT']), 180, 'Yahoo índices y ETFs')
     # VIX: Yahoo (mismo día) con FRED como respaldo
     vix = y.get('^VIX', f.get('VIXCLS'))
     vix3m = y.get('^VIX3M', f.get('VXVCLS'))
@@ -342,12 +464,9 @@ def construir():
         S['spx'] = y['^GSPC']
     if '^NDX' in y:
         S['ndx'] = y['^NDX']
-    S.update(cnn())
-    S.update(aaii())
-    try:
-        S.update(amplitud())
-    except Exception as e:  # noqa: BLE001
-        fallo('Amplitud', e)
+    S.update(con_limite(cnn, 60, 'CNN Fear & Greed'))
+    S.update(con_limite(aaii, 60, 'AAII'))
+    S.update(con_limite(amplitud, 600, 'Amplitud S&P 500'))
     for k in ['spx', 'ndx', 'xly_xlp', 'sox_spx', 'iwm_spy', 'rsp_spy', 'cobre_oro', 'iyt', 'ad_line', 'dxy']:
         if k in S:
             S[k + '_ma50'] = S[k].rolling(50).mean().dropna()
@@ -535,6 +654,9 @@ def guardar(S, previo):
         if sesiones is not None and freq == 'diaria':
             desfase = int((sesiones > pd.Timestamp(f)).sum())
         e = E.get(k, ('ambar', '', ''))
+        dias = (HOY - f).days
+        if (freq == 'semanal' and dias > 16) or (freq == 'mensual' and dias > 45):
+            e = ('sin_dato', '', f'Dato antiguo: última publicación descargada el {f.isoformat()}; la tarea busca el último en la web')
         un_ano = s[s.index >= s.index[-1] - pd.Timedelta(days=365)]
         ult.append({'id': k, 'indicador': nombre, 'valor': fmt(v, 4), 'fecha': f.isoformat(), 'unidad': unidad,
                     'cambio_corto': fmt(cambio(s, n1), 4), 'cambio_largo': fmt(cambio(s, n2), 4),

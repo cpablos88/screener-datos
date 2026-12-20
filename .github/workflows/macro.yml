@@ -48,6 +48,8 @@ jobs:
       - name: Instalar dependencias
         run: pip install --upgrade yfinance pandas requests lxml xlrd
       - name: Descargar y calcular
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python macro/macro.py
       - name: Guardar en el repositorio
         run: |
