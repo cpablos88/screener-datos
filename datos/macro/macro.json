@@ -1,17 +1,13 @@
 {
  "sesion": "2026-12-18",
- "generado": "2026-12-20T09:35:18+00:00",
+ "generado": "2026-12-20T09:54:24+00:00",
  "estados": {
   "verde": 6,
   "ambar": 8,
   "rojo": 4,
   "sin_dato": 7
  },
- "errores": [
-  "FRED BAMLH0A0HYM2: RuntimeError: ninguna vía respondió",
-  "FRED BAMLH0A3HYC: RuntimeError: ninguna vía respondió",
-  "FRED: RuntimeError: no responde desde este servidor: se omiten el resto de series (añade el secreto FRED_API_KEY al repositorio)"
- ],
+ "errores": [],
  "series_conservadas": [],
  "banderas": {
   "spx_vs_max_1a_pct": -6.62,
