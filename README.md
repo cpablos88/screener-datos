@@ -15,3 +15,9 @@ No contiene posiciones ni datos personales.
 - `.github/workflows/buffett.yml`: precarga lo lento a las 17:05 UTC y calcula tras el cierre (20:35 o 21:35 UTC, según el horario de verano de EE. UU.), separado del workflow de datos. Los datos quedan listos antes de las 23:30 de Madrid. Necesita el secreto `SEC_USER_AGENT` («Nombre Apellido email»), que la SEC exige para identificar a quien descarga.
 - `buffett/revisiones.csv`: revisiones cualitativas del agente (círculo, foso, dirección, ajuste). Al editarlo, el screener se recalcula.
 - `datos/buffett/`: `screener_buffett_agente.csv` (versión compacta para el agente), `screener_buffett.csv` (todas las columnas), `mercado.json` (resumen del día), `cambios.csv` (cambios de señal) e `historico/`.
+
+## Situación macro
+
+- `macro/macro.py`: descarga indicadores macro de FRED (diferenciales ICE BofA, curva de tipos, NFCI, subsidios, regla de Sahm), Yahoo (índices, VIX, VIX3M, ETFs, dólar, cobre, oro), CNN Fear & Greed (y su put/call), AAII, y calcula la amplitud del S&P 500 con sus 500 componentes (% sobre la media de 200, línea avance-descenso, nuevos máximos − mínimos).
+- `.github/workflows/macro.yml`: lo ejecuta al terminar «Screener Buffett», con horas de respaldo.
+- `datos/macro/`: `series.json` (historia para los gráficos), `ultimos.json` (último dato, cambios, estado, cuándo se publica y dónde consultarlo) y `macro.json` (resumen y fallos). Lo lee la tarea diaria «Situación macro» de Claude.
