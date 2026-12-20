@@ -1,0 +1,28 @@
+{
+ "sesion": "2026-12-18",
+ "generado": "2026-12-20T09:21:54+00:00",
+ "estados": {
+  "verde": 4,
+  "ambar": 6,
+  "rojo": 4,
+  "sin_dato": 11
+ },
+ "errores": [
+  "FRED BAMLH0A0HYM2: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED BAMLH0A3HYC: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED BAMLH0A1HYBB: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED BAMLC0A0CM: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED T10Y2Y: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED T10Y3M: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED NFCI: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED ICSA: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED SAHMREALTIME: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED VIXCLS: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "FRED VXVCLS: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+  "Amplitud: ZeroDivisionError: division by zero"
+ ],
+ "series_conservadas": [],
+ "banderas": {
+  "vix_max_3m": 35.89
+ }
+}
