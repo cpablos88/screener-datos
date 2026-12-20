@@ -250,8 +250,13 @@ def bls_sahm():
                       json={'seriesid': ['LNS14000000'], 'startyear': str(hoy - 2), 'endyear': str(hoy)},
                       headers={'Content-type': 'application/json'}, timeout=(10, 30))
     datos = r.json()['Results']['series'][0]['data']
-    filas = [(pd.Timestamp(int(d['year']), int(d['period'][1:]), 1), float(d['value']))
-             for d in datos if d['period'].startswith('M') and d['period'] != 'M13']
+    filas = []
+    for d in datos:
+        try:
+            if d['period'].startswith('M') and d['period'] != 'M13':
+                filas.append((pd.Timestamp(int(d['year']), int(d['period'][1:]), 1), float(d['value'])))
+        except (ValueError, KeyError):
+            continue
     u = limpia(pd.Series([v for _, v in filas], index=[f for f, _ in filas]))
     m3 = u.rolling(3).mean()
     sahm = (m3 - m3.shift(1).rolling(12).min()).dropna()
