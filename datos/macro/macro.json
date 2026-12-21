@@ -1,19 +1,14 @@
 {
  "sesion": "2026-12-21",
- "generado": "2026-12-21T22:45:58+00:00",
+ "generado": "2026-12-21T23:38:33+00:00",
  "estados": {
   "verde": 6,
   "ambar": 9,
   "rojo": 3,
   "sin_dato": 7
  },
- "errores": [
-  "Yahoo XLY: ValueError: sin datos suficientes"
- ],
- "series_conservadas": [
-  "xly_xlp",
-  "xly_xlp_ma200"
- ],
+ "errores": [],
+ "series_conservadas": [],
  "banderas": {
   "spx_vs_max_1a_pct": -6.01,
   "ad_vs_max_1a": -966.0,

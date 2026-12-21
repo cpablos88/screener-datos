@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14845.0,
+   "valor": 14846.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 501.0,
    "cambio_largo": 501.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15811.0,
-   "min_1a": 12657.0,
+   "max_1a": 15812.0,
+   "min_1a": 12658.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.137,
+   "valor": 106.145,
    "fecha": "2026-12-21",
    "unidad": "pts",
-   "cambio_corto": 0.217,
-   "cambio_largo": 2.237,
+   "cambio_corto": 0.225,
+   "cambio_largo": 2.245,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -318,23 +318,23 @@
   {
    "id": "xly_xlp",
    "indicador": "Consumo discrecional / consumo básico (XLY/XLP)",
-   "valor": 1.3201,
-   "fecha": "2026-12-18",
+   "valor": 1.347,
+   "fecha": "2026-12-21",
    "unidad": "ratio",
-   "cambio_corto": 0.029,
-   "cambio_largo": 0.0128,
+   "cambio_corto": 0.0508,
+   "cambio_largo": 0.0574,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.5984,
    "min_1a": 1.2432,
-   "sesiones_de_retraso": 1,
+   "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=XLY:XLP",
    "estado": "ambar",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y bajo la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "sox_spx",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5128,
+   "valor": 1.507,
    "fecha": "2026-12-21",
    "unidad": "ratio",
-   "cambio_corto": 0.094,
-   "cambio_largo": -0.0134,
+   "cambio_corto": 0.0881,
+   "cambio_largo": -0.0193,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-21T22:45:58+00:00"
+   "value": "2026-12-21T23:38:33+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "xly_xlp, xly_xlp_ma200"
   }
  ]
 }
