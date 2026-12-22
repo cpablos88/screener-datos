@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14847.0,
+   "valor": 14843.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 501.0,
    "cambio_largo": 501.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15812.0,
-   "min_1a": 12658.0,
+   "max_1a": 15809.0,
+   "min_1a": 12655.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.258,
+   "valor": 106.276,
    "fecha": "2026-12-21",
    "unidad": "pts",
-   "cambio_corto": 0.338,
-   "cambio_largo": 2.358,
+   "cambio_corto": 0.356,
+   "cambio_largo": 2.376,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5143,
+   "valor": 1.5137,
    "fecha": "2026-12-21",
    "unidad": "ratio",
-   "cambio_corto": 0.0955,
-   "cambio_largo": -0.0119,
+   "cambio_corto": 0.0948,
+   "cambio_largo": -0.0126,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-22T02:56:26+00:00"
+   "value": "2026-12-22T03:15:13+00:00"
   },
   {
    "label": "Sesión de referencia",
