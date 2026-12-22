@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 54.2571,
+   "valor": 41.8,
    "fecha": "2026-12-22",
    "unidad": "0-100",
-   "cambio_corto": 30.2286,
-   "cambio_largo": 39.3766,
+   "cambio_corto": 17.7714,
+   "cambio_largo": 26.9194,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -121,7 +121,7 @@
    "frecuencia": "diaria",
    "publicacion": "En tiempo real; se toma el cierre (CNN)",
    "web": "https://edition.cnn.com/markets/fear-and-greed",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
    "nota": "",
    "actualizado_hoy": true
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14847.0,
+   "valor": 14848.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 501.0,
    "cambio_largo": 501.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15813.0,
-   "min_1a": 12659.0,
+   "max_1a": 15814.0,
+   "min_1a": 12660.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-22T09:21:36+00:00"
+   "value": "2026-12-22T12:01:02+00:00"
   },
   {
    "label": "Sesión de referencia",
