@@ -87,11 +87,11 @@
   {
    "id": "putcall",
    "indicador": "Ratio put/call (media de 5 días, Cboe)",
-   "valor": 0.8042,
-   "fecha": "2026-12-21",
+   "valor": 0.7744,
+   "fecha": "2026-12-22",
    "unidad": "ratio",
-   "cambio_corto": -0.0607,
-   "cambio_largo": -0.0976,
+   "cambio_corto": -0.116,
+   "cambio_largo": -0.1702,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.9548,
@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 41.8,
+   "valor": 43.0571,
    "fecha": "2026-12-22",
    "unidad": "0-100",
-   "cambio_corto": 17.7714,
-   "cambio_largo": 26.9194,
+   "cambio_corto": 19.0286,
+   "cambio_largo": 28.1766,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14848.0,
+   "valor": 14846.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 501.0,
    "cambio_largo": 501.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15814.0,
-   "min_1a": 12660.0,
+   "max_1a": 15811.0,
+   "min_1a": 12657.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -354,8 +354,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=$SOX:$SPX",
    "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "iwm_spy",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-22T12:01:02+00:00"
+   "value": "2026-12-22T14:38:41+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "sox_spx, sox_spx_ma200"
   }
  ]
 }
