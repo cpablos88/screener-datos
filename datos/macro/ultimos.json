@@ -87,11 +87,11 @@
   {
    "id": "putcall",
    "indicador": "Ratio put/call (media de 5 días, Cboe)",
-   "valor": 0.7158,
+   "valor": 0.7295,
    "fecha": "2026-12-23",
    "unidad": "ratio",
-   "cambio_corto": -0.1898,
-   "cambio_largo": -0.1991,
+   "cambio_corto": -0.1761,
+   "cambio_largo": -0.1854,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.9548,
@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 48.8571,
+   "valor": 50.2857,
    "fecha": "2026-12-23",
    "unidad": "0-100",
-   "cambio_corto": 20.6571,
-   "cambio_largo": 37.8958,
+   "cambio_corto": 22.0857,
+   "cambio_largo": 39.3244,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14625.0,
+   "valor": 14627.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 497.0,
    "cambio_largo": 505.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15545.0,
-   "min_1a": 12372.0,
+   "max_1a": 15547.0,
+   "min_1a": 12374.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-23T14:22:13+00:00"
+   "value": "2026-12-23T18:09:34+00:00"
   },
   {
    "label": "Sesión de referencia",
