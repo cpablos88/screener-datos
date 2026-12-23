@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14639.0,
+   "valor": 14640.0,
    "fecha": "2026-12-22",
    "unidad": "neto",
    "cambio_corto": 966.0,
    "cambio_largo": 868.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15489.0,
-   "min_1a": 12335.0,
+   "max_1a": 15490.0,
+   "min_1a": 12336.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.131,
+   "valor": 106.126,
    "fecha": "2026-12-22",
    "unidad": "pts",
-   "cambio_corto": 0.411,
-   "cambio_largo": 2.321,
+   "cambio_corto": 0.406,
+   "cambio_largo": 2.316,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -339,11 +339,11 @@
   {
    "id": "sox_spx",
    "indicador": "Semiconductores / S&P 500 (SOX/SPX)",
-   "valor": 1.3204,
-   "fecha": "2026-12-22",
+   "valor": 1.3778,
+   "fecha": "2026-12-21",
    "unidad": "ratio",
-   "cambio_corto": 0.038,
-   "cambio_largo": 0.1036,
+   "cambio_corto": 0.1056,
+   "cambio_largo": 0.0651,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.9584,
@@ -352,9 +352,9 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$SOX:$SPX",
-   "estado": "rojo",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "bajo su media de 50 y bajo la de 200",
+   "nota": "sobre su media de 50 y bajo la de 200",
    "actualizado_hoy": true
   },
   {
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5164,
+   "valor": 1.5172,
    "fecha": "2026-12-22",
    "unidad": "ratio",
-   "cambio_corto": 0.1137,
-   "cambio_largo": -0.0416,
+   "cambio_corto": 0.1145,
+   "cambio_largo": -0.0408,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -458,11 +458,11 @@
   {
    "id": "spx",
    "indicador": "S&P 500 y sus medias de 50 y 200 sesiones",
-   "valor": 7318.0698,
-   "fecha": "2026-12-22",
+   "valor": 7349.1602,
+   "fecha": "2026-12-21",
    "unidad": "pts",
-   "cambio_corto": 424.6099,
-   "cambio_largo": 407.6797,
+   "cambio_corto": 364.5801,
+   "cambio_largo": 173.3301,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 7818.9302,
@@ -501,11 +501,11 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-22T21:52:46+00:00"
+   "value": "2026-12-23T00:47:53+00:00"
   },
   {
    "label": "Sesión de referencia",
-   "value": "2026-12-22"
+   "value": "2026-12-21"
   },
   {
    "label": "Código",
