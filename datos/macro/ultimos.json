@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14639.0,
+   "valor": 14641.0,
    "fecha": "2026-12-22",
    "unidad": "neto",
    "cambio_corto": 966.0,
    "cambio_largo": 868.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15489.0,
-   "min_1a": 12335.0,
+   "max_1a": 15490.0,
+   "min_1a": 12336.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5172,
+   "valor": 1.517,
    "fecha": "2026-12-22",
    "unidad": "ratio",
-   "cambio_corto": 0.1145,
-   "cambio_largo": -0.0408,
+   "cambio_corto": 0.1143,
+   "cambio_largo": -0.041,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -495,13 +495,13 @@
    "estado": "rojo",
    "extremo": "",
    "nota": "bajo su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   }
  ],
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-23T00:48:56+00:00"
+   "value": "2026-12-23T00:49:59+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "ndx, ndx_ma200, ndx_ma50"
   }
  ]
 }
