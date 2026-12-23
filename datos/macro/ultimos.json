@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14624.0,
+   "valor": 14625.0,
    "fecha": "2026-12-21",
    "unidad": "neto",
    "cambio_corto": 497.0,
    "cambio_largo": 505.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15543.0,
-   "min_1a": 12370.0,
+   "max_1a": 15545.0,
+   "min_1a": 12372.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-23T08:39:14+00:00"
+   "value": "2026-12-23T08:59:12+00:00"
   },
   {
    "label": "Sesión de referencia",
