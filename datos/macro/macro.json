@@ -1,24 +1,18 @@
 {
- "sesion": "2026-12-21",
- "generado": "2026-12-23T00:49:59+00:00",
+ "sesion": "2026-12-22",
+ "generado": "2026-12-23T01:29:51+00:00",
  "estados": {
-  "verde": 7,
+  "verde": 6,
   "ambar": 7,
-  "rojo": 4,
+  "rojo": 5,
   "sin_dato": 7
  },
- "errores": [
-  "Yahoo ^NDX: ValueError: sin datos suficientes"
- ],
- "series_conservadas": [
-  "ndx",
-  "ndx_ma200",
-  "ndx_ma50"
- ],
+ "errores": [],
+ "series_conservadas": [],
  "banderas": {
-  "spx_vs_max_1a_pct": -6.01,
-  "ad_vs_max_1a": -849.0,
-  "spx_vs_min_3m_pct": 6.61,
+  "spx_vs_max_1a_pct": -6.41,
+  "ad_vs_max_1a": -966.0,
+  "spx_vs_min_3m_pct": 6.16,
   "vix_max_3m": 35.89
  }
 }
