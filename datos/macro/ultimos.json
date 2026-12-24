@@ -82,7 +82,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "putcall",
@@ -178,8 +178,8 @@
    "cambio_largo": 874.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15547.0,
-   "min_1a": 12374.0,
+   "max_1a": 15548.0,
+   "min_1a": 12375.0,
    "sesiones_de_retraso": 1,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.226,
+   "valor": 106.194,
    "fecha": "2026-12-23",
    "unidad": "pts",
-   "cambio_corto": -0.394,
-   "cambio_largo": 1.906,
+   "cambio_corto": -0.426,
+   "cambio_largo": 1.874,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5109,
+   "valor": 1.5128,
    "fecha": "2026-12-23",
    "unidad": "ratio",
-   "cambio_corto": 0.0757,
-   "cambio_largo": -0.0301,
+   "cambio_corto": 0.0776,
+   "cambio_largo": -0.0282,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-24T02:01:15+00:00"
+   "value": "2026-12-24T02:27:16+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "vix3m, vix_ratio"
   }
  ]
 }
