@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15057.0,
+   "valor": 15060.0,
    "fecha": "2026-12-23",
    "unidad": "neto",
    "cambio_corto": 1177.0,
    "cambio_largo": 853.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15544.0,
-   "min_1a": 12371.0,
+   "max_1a": 15546.0,
+   "min_1a": 12373.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.352,
+   "valor": 106.334,
    "fecha": "2026-12-23",
    "unidad": "pts",
-   "cambio_corto": -0.268,
-   "cambio_largo": 2.032,
+   "cambio_corto": -0.286,
+   "cambio_largo": 2.014,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -333,8 +333,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=XLY:XLP",
    "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "sox_spx",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5135,
+   "valor": 1.5136,
    "fecha": "2026-12-23",
    "unidad": "ratio",
-   "cambio_corto": 0.0782,
-   "cambio_largo": -0.0276,
+   "cambio_corto": 0.0784,
+   "cambio_largo": -0.0275,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-24T00:43:38+00:00"
+   "value": "2026-12-24T00:57:44+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "xly_xlp, xly_xlp_ma200"
   }
  ]
 }
