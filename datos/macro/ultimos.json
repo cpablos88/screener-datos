@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14741.0,
+   "valor": 14746.0,
    "fecha": "2026-12-22",
    "unidad": "neto",
    "cambio_corto": 966.0,
    "cambio_largo": 874.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15543.0,
-   "min_1a": 12370.0,
+   "max_1a": 15547.0,
+   "min_1a": 12374.0,
    "sesiones_de_retraso": 1,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.307,
+   "valor": 106.226,
    "fecha": "2026-12-23",
    "unidad": "pts",
-   "cambio_corto": -0.313,
-   "cambio_largo": 1.987,
+   "cambio_corto": -0.394,
+   "cambio_largo": 1.906,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -291,7 +291,7 @@
    "web": "https://finance.yahoo.com/quote/DX-Y.NYB",
    "estado": "ambar",
    "extremo": "",
-   "nota": "+1.9 % en 21 sesiones",
+   "nota": "+1.8 % en 21 sesiones",
    "actualizado_hoy": true
   },
   {
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5118,
+   "valor": 1.5109,
    "fecha": "2026-12-23",
    "unidad": "ratio",
-   "cambio_corto": 0.0766,
-   "cambio_largo": -0.0292,
+   "cambio_corto": 0.0757,
+   "cambio_largo": -0.0301,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-24T01:50:59+00:00"
+   "value": "2026-12-24T02:01:15+00:00"
   },
   {
    "label": "Sesión de referencia",
