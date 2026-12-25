@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15442.0,
+   "valor": 15445.0,
    "fecha": "2026-12-24",
    "unidad": "neto",
    "cambio_corto": 1234.0,
    "cambio_largo": 1040.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15543.0,
-   "min_1a": 12370.0,
+   "max_1a": 15546.0,
+   "min_1a": 12373.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -213,23 +213,23 @@
   {
    "id": "rsp_spy",
    "indicador": "S&P 500 equiponderado / ponderado por capitalización (RSP/SPY)",
-   "valor": 0.2942,
-   "fecha": "2026-12-23",
+   "valor": 0.2943,
+   "fecha": "2026-12-24",
    "unidad": "ratio",
-   "cambio_corto": -0.0058,
-   "cambio_largo": -0.0003,
+   "cambio_corto": -0.0011,
+   "cambio_largo": -0.0032,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.3018,
    "min_1a": 0.2708,
-   "sesiones_de_retraso": 1,
+   "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://finance.yahoo.com/quote/RSP",
-   "estado": "ambar",
+   "estado": "verde",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y sobre la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "t10y2y",
@@ -360,23 +360,23 @@
   {
    "id": "iwm_spy",
    "indicador": "Small caps / S&P 500 (IWM/SPY)",
-   "valor": 0.3632,
-   "fecha": "2026-12-23",
+   "valor": 0.3621,
+   "fecha": "2026-12-24",
    "unidad": "ratio",
-   "cambio_corto": -0.0094,
-   "cambio_largo": -0.0044,
+   "cambio_corto": -0.0074,
+   "cambio_largo": -0.0092,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.4109,
    "min_1a": 0.3523,
-   "sesiones_de_retraso": 1,
+   "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=IWM:SPY",
-   "estado": "ambar",
+   "estado": "rojo",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "bajo su media de 50 y bajo la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "iyt",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-25T08:55:10+00:00"
+   "value": "2026-12-25T09:19:49+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "iwm_spy, iwm_spy_ma200, rsp_spy, rsp_spy_ma200"
   }
  ]
 }
