@@ -1,0 +1,33 @@
+name: Histórico para el backtest
+
+# Solo corre en la rama backtest-historico, al cambiar su script. No toca main ni los datos diarios.
+on:
+  push:
+    branches: [backtest-historico]
+    paths: ['scripts/historico/**', '.github/workflows/historico.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historico
+  cancel-in-progress: false
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade yfinance pandas lxml
+      - run: python scripts/historico/historico.py
+      - name: Guardar en la rama
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add datos/historico datos/historico_resultados.json datos/historico_resumen.json
+          git commit -m "histórico para el backtest"
+          git push origin HEAD:backtest-historico
