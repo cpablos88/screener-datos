@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --upgrade yfinance pandas numpy requests lxml
-      - run: if [ -f datos/lab/cierres.npz ]; then python scripts/lab/lab2.py; else python scripts/lab/lab.py; fi
+      - run: python scripts/lab/lab3.py
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
       - name: Guardar en la rama
