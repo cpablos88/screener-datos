@@ -1,0 +1,32 @@
+name: Laboratorio de reglas
+# Solo corre en la rama laboratorio. No toca main ni los datos diarios.
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['scripts/lab/**', '.github/workflows/lab.yml']
+permissions:
+  contents: write
+concurrency:
+  group: laboratorio
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade yfinance pandas numpy requests lxml
+      - run: python scripts/lab/lab.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - name: Guardar en la rama
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          ls -la datos/lab
+          git add datos/lab
+          git commit -m "datos del laboratorio"
+          git push origin HEAD:laboratorio
