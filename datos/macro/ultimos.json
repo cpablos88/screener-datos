@@ -178,8 +178,8 @@
    "cambio_largo": 1040.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15545.0,
-   "min_1a": 12372.0,
+   "max_1a": 15546.0,
+   "min_1a": 12373.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -321,8 +321,8 @@
    "valor": 1.337,
    "fecha": "2026-12-24",
    "unidad": "ratio",
-   "cambio_corto": 0.0162,
-   "cambio_largo": 0.0458,
+   "cambio_corto": 0.0163,
+   "cambio_largo": 0.0459,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6108,
@@ -333,8 +333,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=XLY:XLP",
    "estado": "ambar",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y bajo la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "sox_spx",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-26T00:19:11+00:00"
+   "value": "2026-12-26T00:28:14+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "xly_xlp, xly_xlp_ma200"
   }
  ]
 }
