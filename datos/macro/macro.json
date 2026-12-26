@@ -1,20 +1,18 @@
 {
  "sesion": "2026-12-24",
- "generado": "2026-12-26T08:30:31+00:00",
+ "generado": "2026-12-26T08:54:59+00:00",
  "estados": {
-  "verde": 7,
-  "ambar": 9,
-  "rojo": 2,
+  "verde": 8,
+  "ambar": 7,
+  "rojo": 3,
   "sin_dato": 7
  },
  "errores": [
-  "Yahoo SPY: ValueError: sin datos suficientes"
+  "Yahoo DX-Y.NYB: ValueError: sin datos suficientes"
  ],
  "series_conservadas": [
-  "iwm_spy",
-  "iwm_spy_ma200",
-  "rsp_spy",
-  "rsp_spy_ma200"
+  "dxy",
+  "dxy_ma200"
  ],
  "banderas": {
   "spx_vs_max_1a_pct": -4.96,

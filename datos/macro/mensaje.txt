@@ -1,1 +1,1 @@
-macro 2026-12-24: 7 verde, 9 ámbar, 2 rojo, 1 fallos
+macro 2026-12-24: 8 verde, 7 ámbar, 3 rojo, 1 fallos
