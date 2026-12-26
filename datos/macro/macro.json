@@ -1,17 +1,24 @@
 {
  "sesion": "2026-12-24",
- "generado": "2026-12-26T02:14:55+00:00",
+ "generado": "2026-12-26T08:30:31+00:00",
  "estados": {
-  "verde": 8,
-  "ambar": 7,
-  "rojo": 3,
+  "verde": 7,
+  "ambar": 9,
+  "rojo": 2,
   "sin_dato": 7
  },
- "errores": [],
- "series_conservadas": [],
+ "errores": [
+  "Yahoo SPY: ValueError: sin datos suficientes"
+ ],
+ "series_conservadas": [
+  "iwm_spy",
+  "iwm_spy_ma200",
+  "rsp_spy",
+  "rsp_spy_ma200"
+ ],
  "banderas": {
   "spx_vs_max_1a_pct": -4.96,
-  "ad_vs_max_1a": -102.0,
+  "ad_vs_max_1a": -101.0,
   "spx_vs_min_3m_pct": 7.8,
   "vix_max_3m": 35.89
  }
