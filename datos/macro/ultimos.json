@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15446.0,
+   "valor": 15444.0,
    "fecha": "2026-12-24",
    "unidad": "neto",
    "cambio_corto": 1234.0,
    "cambio_largo": 1040.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15548.0,
-   "min_1a": 12375.0,
+   "max_1a": 15545.0,
+   "min_1a": 12372.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -321,8 +321,8 @@
    "valor": 1.337,
    "fecha": "2026-12-24",
    "unidad": "ratio",
-   "cambio_corto": 0.0163,
-   "cambio_largo": 0.0459,
+   "cambio_corto": 0.0162,
+   "cambio_largo": 0.0458,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6108,
@@ -333,8 +333,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=XLY:XLP",
    "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "sox_spx",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-25T21:55:10+00:00"
+   "value": "2026-12-26T00:19:11+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "xly_xlp, xly_xlp_ma200"
   }
  ]
 }
