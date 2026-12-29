@@ -87,11 +87,11 @@
   {
    "id": "putcall",
    "indicador": "Ratio put/call (media de 5 días, Cboe)",
-   "valor": 0.6865,
+   "valor": 0.723,
    "fecha": "2026-12-29",
    "unidad": "ratio",
-   "cambio_corto": -0.1178,
-   "cambio_largo": -0.1777,
+   "cambio_corto": -0.0812,
+   "cambio_largo": -0.1412,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.9548,
@@ -100,19 +100,19 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (CNN Fear & Greed)",
    "web": "https://edition.cnn.com/markets/fear-and-greed",
-   "estado": "ambar",
-   "extremo": "complacencia",
+   "estado": "verde",
+   "extremo": "",
    "nota": "",
    "actualizado_hoy": true
   },
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 51.4571,
+   "valor": 48.9714,
    "fecha": "2026-12-29",
    "unidad": "0-100",
-   "cambio_corto": 8.2,
-   "cambio_largo": 22.0,
+   "cambio_corto": 5.7143,
+   "cambio_largo": 19.5143,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -178,8 +178,8 @@
    "cambio_largo": 789.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15466.0,
-   "min_1a": 12293.0,
+   "max_1a": 15465.0,
+   "min_1a": 12292.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-29T15:28:27+00:00"
+   "value": "2026-12-29T19:00:10+00:00"
   },
   {
    "label": "Sesión de referencia",
