@@ -1,22 +1,17 @@
 {
  "sesion": "2026-12-28",
- "generado": "2026-12-29T04:00:08+00:00",
+ "generado": "2026-12-29T04:04:12+00:00",
  "estados": {
   "verde": 11,
-  "ambar": 5,
-  "rojo": 2,
+  "ambar": 4,
+  "rojo": 3,
   "sin_dato": 7
  },
- "errores": [
-  "Yahoo ^SOX: ValueError: sin datos suficientes"
- ],
- "series_conservadas": [
-  "sox_spx",
-  "sox_spx_ma200"
- ],
+ "errores": [],
+ "series_conservadas": [],
  "banderas": {
   "spx_vs_max_1a_pct": -5.12,
-  "ad_vs_max_1a": -108.0,
+  "ad_vs_max_1a": -107.0,
   "spx_vs_min_3m_pct": 7.62,
   "vix_max_3m": 35.89
  }

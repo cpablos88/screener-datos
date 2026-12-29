@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15357.0,
+   "valor": 15358.0,
    "fecha": "2026-12-28",
    "unidad": "neto",
    "cambio_corto": 920.0,
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.459,
+   "valor": 106.456,
    "fecha": "2026-12-28",
    "unidad": "pts",
-   "cambio_corto": 0.169,
-   "cambio_largo": 2.789,
+   "cambio_corto": 0.166,
+   "cambio_largo": 2.786,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -343,7 +343,7 @@
    "fecha": "2026-12-28",
    "unidad": "ratio",
    "cambio_corto": -0.0719,
-   "cambio_largo": 0.1026,
+   "cambio_largo": 0.1027,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.9584,
@@ -352,10 +352,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$SOX:$SPX",
-   "estado": "ambar",
+   "estado": "rojo",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "bajo su media de 50 y bajo la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "iwm_spy",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5137,
+   "valor": 1.5133,
    "fecha": "2026-12-28",
    "unidad": "ratio",
-   "cambio_corto": 0.0501,
-   "cambio_largo": 0.0056,
+   "cambio_corto": 0.0497,
+   "cambio_largo": 0.0051,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-29T04:00:08+00:00"
+   "value": "2026-12-29T04:04:12+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "sox_spx, sox_spx_ma200"
   }
  ]
 }
