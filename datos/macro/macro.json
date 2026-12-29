@@ -1,14 +1,19 @@
 {
  "sesion": "2026-12-28",
- "generado": "2026-12-29T03:59:10+00:00",
+ "generado": "2026-12-29T04:00:08+00:00",
  "estados": {
   "verde": 11,
-  "ambar": 4,
-  "rojo": 3,
+  "ambar": 5,
+  "rojo": 2,
   "sin_dato": 7
  },
- "errores": [],
- "series_conservadas": [],
+ "errores": [
+  "Yahoo ^SOX: ValueError: sin datos suficientes"
+ ],
+ "series_conservadas": [
+  "sox_spx",
+  "sox_spx_ma200"
+ ],
  "banderas": {
   "spx_vs_max_1a_pct": -5.12,
   "ad_vs_max_1a": -108.0,
