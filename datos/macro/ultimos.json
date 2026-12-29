@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 52.2857,
-   "fecha": "2026-12-28",
+   "valor": 52.2,
+   "fecha": "2026-12-29",
    "unidad": "0-100",
-   "cambio_corto": 7.8,
-   "cambio_largo": 30.9429,
+   "cambio_corto": 8.9429,
+   "cambio_largo": 22.7429,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15361.0,
+   "valor": 15360.0,
    "fecha": "2026-12-28",
    "unidad": "neto",
    "cambio_corto": 920.0,
@@ -276,11 +276,11 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.454,
+   "valor": 106.4,
    "fecha": "2026-12-28",
    "unidad": "pts",
-   "cambio_corto": 0.164,
-   "cambio_largo": 2.784,
+   "cambio_corto": 0.11,
+   "cambio_largo": 2.73,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 106.62,
@@ -291,7 +291,7 @@
    "web": "https://finance.yahoo.com/quote/DX-Y.NYB",
    "estado": "ambar",
    "extremo": "",
-   "nota": "+2.7 % en 21 sesiones",
+   "nota": "+2.6 % en 21 sesiones",
    "actualizado_hoy": true
   },
   {
@@ -405,8 +405,8 @@
    "valor": 1.514,
    "fecha": "2026-12-28",
    "unidad": "ratio",
-   "cambio_corto": 0.0503,
-   "cambio_largo": 0.0058,
+   "cambio_corto": 0.0504,
+   "cambio_largo": 0.0059,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -417,8 +417,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=$COPPER:$GOLD",
    "estado": "ambar",
    "extremo": "",
-   "nota": "bajo su media de 50 y sobre la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "icsa",
@@ -479,11 +479,11 @@
   {
    "id": "ndx",
    "indicador": "Nasdaq 100 y su media de 200 sesiones",
-   "valor": 27924.6348,
+   "valor": 27924.6309,
    "fecha": "2026-12-28",
    "unidad": "pts",
-   "cambio_corto": 97.875,
-   "cambio_largo": 1877.7344,
+   "cambio_corto": 97.8711,
+   "cambio_largo": 1877.7305,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 31224.4707,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-29T04:13:10+00:00"
+   "value": "2026-12-29T09:23:03+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "cobre_oro, cobre_oro_ma200"
   }
  ]
 }

@@ -1,17 +1,22 @@
 {
  "sesion": "2026-12-28",
- "generado": "2026-12-29T04:13:10+00:00",
+ "generado": "2026-12-29T09:23:03+00:00",
  "estados": {
   "verde": 11,
   "ambar": 4,
   "rojo": 3,
   "sin_dato": 7
  },
- "errores": [],
- "series_conservadas": [],
+ "errores": [
+  "Yahoo GC=F: ValueError: sin datos suficientes"
+ ],
+ "series_conservadas": [
+  "cobre_oro",
+  "cobre_oro_ma200"
+ ],
  "banderas": {
   "spx_vs_max_1a_pct": -5.12,
-  "ad_vs_max_1a": -107.0,
+  "ad_vs_max_1a": -108.0,
   "spx_vs_min_3m_pct": 7.62,
   "vix_max_3m": 35.89
  }
