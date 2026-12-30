@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15376.0,
+   "valor": 15377.0,
    "fecha": "2026-12-28",
    "unidad": "neto",
    "cambio_corto": 920.0,
@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.794,
+   "valor": 106.782,
    "fecha": "2026-12-29",
    "unidad": "pts",
-   "cambio_corto": 0.634,
-   "cambio_largo": 2.784,
+   "cambio_corto": 0.622,
+   "cambio_largo": 2.772,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 106.794,
+   "max_1a": 106.782,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5277,
+   "valor": 1.5271,
    "fecha": "2026-12-29",
    "unidad": "ratio",
-   "cambio_corto": 0.0381,
-   "cambio_largo": 0.0118,
+   "cambio_corto": 0.0375,
+   "cambio_largo": 0.0113,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-30T02:11:03+00:00"
+   "value": "2026-12-30T02:12:10+00:00"
   },
   {
    "label": "Sesión de referencia",
