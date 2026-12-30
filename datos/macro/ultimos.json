@@ -82,7 +82,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "putcall",
@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 49.1714,
-   "fecha": "2026-12-29",
+   "valor": 49.1429,
+   "fecha": "2026-12-30",
    "unidad": "0-100",
-   "cambio_corto": 5.9143,
-   "cambio_largo": 19.7143,
+   "cambio_corto": 0.2571,
+   "cambio_largo": 19.1143,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15296.0,
+   "valor": 15291.0,
    "fecha": "2026-12-29",
    "unidad": "neto",
    "cambio_corto": 727.0,
    "cambio_largo": 388.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15488.0,
-   "min_1a": 12315.0,
+   "max_1a": 15484.0,
+   "min_1a": 12311.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.773,
+   "valor": 106.81,
    "fecha": "2026-12-29",
    "unidad": "pts",
-   "cambio_corto": 0.613,
-   "cambio_largo": 2.763,
+   "cambio_corto": 0.65,
+   "cambio_largo": 2.8,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 106.773,
+   "max_1a": 106.81,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5337,
+   "valor": 1.5089,
    "fecha": "2026-12-29",
    "unidad": "ratio",
-   "cambio_corto": 0.0441,
-   "cambio_largo": 0.0179,
+   "cambio_corto": 0.0193,
+   "cambio_largo": -0.0069,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -415,9 +415,9 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de los futuros (COMEX / Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$COPPER:$GOLD",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y sobre la de 200",
+   "nota": "bajo su media de 50 y sobre la de 200",
    "actualizado_hoy": true
   },
   {
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-30T02:41:25+00:00"
+   "value": "2026-12-30T09:13:16+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "vix3m, vix_ratio"
   }
  ]
 }
