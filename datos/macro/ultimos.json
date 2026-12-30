@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15291.0,
+   "valor": 15296.0,
    "fecha": "2026-12-29",
    "unidad": "neto",
    "cambio_corto": 727.0,
    "cambio_largo": 388.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15484.0,
-   "min_1a": 12311.0,
+   "max_1a": 15488.0,
+   "min_1a": 12315.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -213,23 +213,23 @@
   {
    "id": "rsp_spy",
    "indicador": "S&P 500 equiponderado / ponderado por capitalización (RSP/SPY)",
-   "valor": 0.2948,
-   "fecha": "2026-12-28",
+   "valor": 0.2952,
+   "fecha": "2026-12-29",
    "unidad": "ratio",
-   "cambio_corto": 0.0003,
-   "cambio_largo": -0.0061,
+   "cambio_corto": 0.0016,
+   "cambio_largo": -0.0044,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.3018,
    "min_1a": 0.2708,
-   "sesiones_de_retraso": 1,
+   "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://finance.yahoo.com/quote/RSP",
-   "estado": "ambar",
+   "estado": "verde",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y sobre la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "t10y2y",
@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.775,
+   "valor": 106.773,
    "fecha": "2026-12-29",
    "unidad": "pts",
-   "cambio_corto": 0.615,
-   "cambio_largo": 2.765,
+   "cambio_corto": 0.613,
+   "cambio_largo": 2.763,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 106.775,
+   "max_1a": 106.773,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.532,
+   "valor": 1.5337,
    "fecha": "2026-12-29",
    "unidad": "ratio",
-   "cambio_corto": 0.0424,
-   "cambio_largo": 0.0162,
+   "cambio_corto": 0.0441,
+   "cambio_largo": 0.0179,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-30T02:36:50+00:00"
+   "value": "2026-12-30T02:41:25+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "rsp_spy, rsp_spy_ma200"
   }
  ]
 }
