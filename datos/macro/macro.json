@@ -1,9 +1,9 @@
 {
  "sesion": "2026-12-29",
- "generado": "2026-12-30T01:54:42+00:00",
+ "generado": "2026-12-30T02:11:03+00:00",
  "estados": {
-  "verde": 11,
-  "ambar": 3,
+  "verde": 10,
+  "ambar": 4,
   "rojo": 4,
   "sin_dato": 7
  },
