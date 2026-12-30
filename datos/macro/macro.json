@@ -1,18 +1,18 @@
 {
- "sesion": "2026-12-29",
- "generado": "2026-12-30T18:38:18+00:00",
+ "sesion": "2026-12-30",
+ "generado": "2026-12-30T21:42:03+00:00",
  "estados": {
-  "verde": 8,
-  "ambar": 6,
+  "verde": 9,
+  "ambar": 5,
   "rojo": 4,
   "sin_dato": 7
  },
  "errores": [],
  "series_conservadas": [],
  "banderas": {
-  "spx_vs_max_1a_pct": -5.44,
-  "ad_vs_max_1a": -193.0,
-  "spx_vs_min_3m_pct": 7.25,
+  "spx_vs_max_1a_pct": -6.23,
+  "ad_vs_max_1a": -560.0,
+  "spx_vs_min_3m_pct": 6.35,
   "vix_max_3m": 35.89
  }
 }
