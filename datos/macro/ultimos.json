@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14929.0,
+   "valor": 14928.0,
    "fecha": "2026-12-30",
    "unidad": "neto",
    "cambio_corto": 242.0,
@@ -415,10 +415,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de los futuros (COMEX / Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$COPPER:$GOLD",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y sobre la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "icsa",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-31T09:43:30+00:00"
+   "value": "2026-12-31T12:41:17+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "cobre_oro, cobre_oro_ma200"
   }
  ]
 }
