@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.989,
+   "valor": 107.06,
    "fecha": "2026-12-30",
    "unidad": "pts",
-   "cambio_corto": 0.879,
-   "cambio_largo": 2.599,
+   "cambio_corto": 0.95,
+   "cambio_largo": 2.67,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 106.989,
+   "max_1a": 107.06,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -291,7 +291,7 @@
    "web": "https://finance.yahoo.com/quote/DX-Y.NYB",
    "estado": "ambar",
    "extremo": "",
-   "nota": "+2.5 % en 21 sesiones",
+   "nota": "+2.6 % en 21 sesiones",
    "actualizado_hoy": true
   },
   {
@@ -402,11 +402,11 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.5584,
+   "valor": 1.5606,
    "fecha": "2026-12-30",
    "unidad": "ratio",
-   "cambio_corto": 0.0646,
-   "cambio_largo": 0.0684,
+   "cambio_corto": 0.0668,
+   "cambio_largo": 0.0706,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6565,
@@ -495,13 +495,13 @@
    "estado": "ambar",
    "extremo": "",
    "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": false
+   "actualizado_hoy": true
   }
  ],
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-31T02:01:12+00:00"
+   "value": "2026-12-31T02:27:07+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "ndx, ndx_ma200, ndx_ma50"
   }
  ]
 }
