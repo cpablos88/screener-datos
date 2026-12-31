@@ -87,11 +87,11 @@
   {
    "id": "putcall",
    "indicador": "Ratio put/call (media de 5 días, Cboe)",
-   "valor": 0.7355,
+   "valor": 0.8041,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": -0.0113,
-   "cambio_largo": -0.0643,
+   "cambio_corto": 0.0572,
+   "cambio_largo": 0.0043,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 0.9548,
@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 46.3429,
+   "valor": 39.7714,
    "fecha": "2026-12-31",
    "unidad": "0-100",
-   "cambio_corto": -5.4,
-   "cambio_largo": 13.8857,
+   "cambio_corto": -11.9714,
+   "cambio_largo": 7.3143,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -121,7 +121,7 @@
    "frecuencia": "diaria",
    "publicacion": "En tiempo real; se toma el cierre (CNN)",
    "web": "https://edition.cnn.com/markets/fear-and-greed",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
    "nota": "",
    "actualizado_hoy": true
@@ -226,10 +226,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://finance.yahoo.com/quote/RSP",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y sobre la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "t10y2y",
@@ -363,7 +363,7 @@
    "valor": 0.3597,
    "fecha": "2026-12-30",
    "unidad": "ratio",
-   "cambio_corto": -0.0048,
+   "cambio_corto": -0.0047,
    "cambio_largo": -0.0133,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
@@ -373,10 +373,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=IWM:SPY",
-   "estado": "ambar",
+   "estado": "rojo",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "bajo su media de 50 y bajo la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "iyt",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-31T14:55:17+00:00"
+   "value": "2026-12-31T18:56:12+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -513,7 +513,7 @@
   },
   {
    "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "iwm_spy, iwm_spy_ma200"
+   "value": "rsp_spy, rsp_spy_ma200"
   }
  ]
 }
