@@ -1,23 +1,18 @@
 {
- "sesion": "2026-12-30",
- "generado": "2026-12-31T18:56:12+00:00",
+ "sesion": "2026-12-31",
+ "generado": "2026-12-31T21:34:04+00:00",
  "estados": {
   "verde": 8,
-  "ambar": 6,
-  "rojo": 4,
+  "ambar": 5,
+  "rojo": 5,
   "sin_dato": 7
  },
- "errores": [
-  "Yahoo RSP: ValueError: sin datos suficientes"
- ],
- "series_conservadas": [
-  "rsp_spy",
-  "rsp_spy_ma200"
- ],
+ "errores": [],
+ "series_conservadas": [],
  "banderas": {
-  "spx_vs_max_1a_pct": -6.23,
-  "ad_vs_max_1a": -559.0,
-  "spx_vs_min_3m_pct": 6.35,
+  "spx_vs_max_1a_pct": -7.08,
+  "ad_vs_max_1a": -945.0,
+  "spx_vs_min_3m_pct": 5.4,
   "vix_max_3m": 35.89
  }
 }
