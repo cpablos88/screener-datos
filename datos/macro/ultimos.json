@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 15293.0,
+   "valor": 15294.0,
    "fecha": "2026-12-29",
    "unidad": "neto",
    "cambio_corto": 727.0,
@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 106.982,
+   "valor": 106.989,
    "fecha": "2026-12-30",
    "unidad": "pts",
-   "cambio_corto": 0.872,
-   "cambio_largo": 2.592,
+   "cambio_corto": 0.879,
+   "cambio_largo": 2.599,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 106.982,
+   "max_1a": 106.989,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -495,13 +495,13 @@
    "estado": "ambar",
    "extremo": "",
    "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   }
  ],
  "meta": [
   {
    "label": "Generado",
-   "value": "2026-12-31T01:56:46+00:00"
+   "value": "2026-12-31T02:01:12+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "ndx, ndx_ma200, ndx_ma50"
   }
  ]
 }
