@@ -61,7 +61,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "vix_ratio",
@@ -69,8 +69,8 @@
    "valor": 0.8934,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": 0.0751,
-   "cambio_largo": -0.0334,
+   "cambio_corto": 0.075,
+   "cambio_largo": -0.0335,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.16,
@@ -82,7 +82,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "putcall",
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14925.0,
+   "valor": 14927.0,
    "fecha": "2026-12-30",
    "unidad": "neto",
    "cambio_corto": 242.0,
    "cambio_largo": 138.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15484.0,
-   "min_1a": 12311.0,
+   "max_1a": 15486.0,
+   "min_1a": 12313.0,
    "sesiones_de_retraso": 1,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T02:07:15+00:00"
+   "value": "2027-01-01T02:16:31+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "vix, vix3m, vix_ratio"
   }
  ]
 }

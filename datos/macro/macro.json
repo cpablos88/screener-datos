@@ -1,14 +1,20 @@
 {
  "sesion": "2026-12-31",
- "generado": "2027-01-01T02:07:15+00:00",
+ "generado": "2027-01-01T02:16:31+00:00",
  "estados": {
   "verde": 9,
   "ambar": 4,
   "rojo": 5,
   "sin_dato": 7
  },
- "errores": [],
- "series_conservadas": [],
+ "errores": [
+  "Yahoo ^VIX: ValueError: sin datos suficientes"
+ ],
+ "series_conservadas": [
+  "vix",
+  "vix3m",
+  "vix_ratio"
+ ],
  "banderas": {
   "spx_vs_max_1a_pct": -7.08,
   "ad_vs_max_1a": -559.0,
