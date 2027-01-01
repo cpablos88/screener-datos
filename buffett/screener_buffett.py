@@ -19,6 +19,19 @@
 #
 # **Identificación SEC:** la SEC exige nombre y email. En GitHub va como secreto `SEC_USER_AGENT`
 # (nunca en el código, porque el repositorio es público). En Colab, escríbelo en CONFIG.
+#
+# **Reglas 2027-01 («moderado revisado», pestaña 6 del documento de reglas):**
+# - Crecimiento de los años 1–5 con tope del 10 % (12 % solo con foso Amplio en la revisión vigente).
+# - La TAE a 10 años usa su propia g = mín(g, 8 %): segunda opinión independiente del VI.
+# - Deuda LP sin reportar: no se suma caja neta, la deuda no puntúa y COMPRAR pasa a REVISAR sin revisión vigente.
+# - Cíclicas también por subsector (CYCLICAL_SUBS): OE y BPA normalizados y +10 pp de margen exigido.
+# - Financieras: OE = mín(beneficio medio de 3 años, ROE medio × patrimonio actual).
+# - Régimen: +5 pp de margen si menos del 30 % del S&P 500 cotiza bajo su VI (+2,5 pp si menos del 50 %);
+#   TAE mínima para COMPRAR = máx(10 %, bono a 10 años + 6 puntos).
+# - Foso «Erosionado» en la revisión: máximo VIGILAR, como Ninguno.
+# - Subsector barato (≥ 50 % de sus empresas COMPRAR/VIGILAR/REVISAR, mínimo 3): COMPRAR → VIGILAR salvo
+#   revisión vigente con «sector revisado» en el motivo.
+# - Histéresis: una COMPRAR sigue siéndolo hasta +5 % sobre el precio de compra; banda VIGILAR/CARO ±3 %.
 
 # %%
 # !pip -q install yfinance openpyxl lxml   # ← descomenta en Colab
@@ -46,7 +59,9 @@ CONFIG = {
     "DISCOUNT_RATE": 0.10,            # suelo de la tasa de descuento
     "DISCOUNT_SPREAD": 0.05,          # tasa = máx(DISCOUNT_RATE, bono 10a + DISCOUNT_SPREAD)
     "TERMINAL_GROWTH": 0.03,          # crecimiento perpetuo a partir del año 10
-    "MAX_GROWTH": 0.12,               # tope al crecimiento usado en los años 1–5 (prudencia Buffett)
+    "MAX_GROWTH": 0.10,               # tope al crecimiento usado en los años 1–5 (prudencia Buffett; antes 0,12)
+    "MAX_GROWTH_WIDE_MOAT": 0.12,     # tope solo si la revisión vigente del agente dice foso Amplio
+    "MAX_GROWTH_TAE": 0.08,           # la TAE a 10 años usa su propia g = mín(g, este tope): segunda opinión independiente
     "PE_TERMINAL_CAP": 20.0,          # PER máximo de salida en el método de TAE a 10 años
     "PE_TERMINAL_FLOOR": 8.0,
     "TARGET_RETURN": 0.15,            # rentabilidad para "Precio para 15%"
@@ -58,6 +73,7 @@ CONFIG = {
     "QUALITY_GOOD": 42.0,             # calidad mínima para "Buena"; por debajo → DESCARTAR
     "MS_WONDERFUL": 0.20,             # margen de seguridad exigido a una empresa maravillosa
     "MS_GOOD": 0.33,                  # margen de seguridad exigido a una empresa buena
+    "MS_CYCLICAL_EXTRA": 0.10,        # margen extra exigido a las cíclicas (pico de ciclo)
     "MIN_TAE_BUY": 0.10,              # TAE a 10 años mínima para COMPRAR
     "WATCH_BAND": 0.15,               # VIGILAR si el precio está hasta un 15% por encima del precio de compra
     "OVERVALUED": 1.50,               # SOBREVALORADA si precio ≥ 1,5 × valor intrínseco
@@ -66,6 +82,15 @@ CONFIG = {
     "EROSION_ROIC_PP": 5.0,           # alerta si el ROIC cae ≥ 5 puntos (media 3 últimos vs 3 primeros)
     "EROSION_GM_PP": 3.0,             # alerta si el margen bruto cae ≥ 3 puntos
     "REVIEW_MAX_DAYS": 90,            # una revisión cualitativa caduca a los 90 días
+    "HYST_BUY": 0.05,                 # histéresis: una COMPRAR sigue siéndolo hasta +5 % sobre el precio de compra
+    "HYST_WATCH": 0.03,               # histéresis de la banda VIGILAR/CARO (±3 %)
+
+    # --- Régimen de mercado y sector (enero de 2027) ---
+    "RULES_VERSION": "2027-01",       # cambia al cambiar las reglas: la histéresis no mira días calculados con otras
+    "REGIME_MS": [(0.30, 0.05), (0.50, 0.025)],  # MS extra si el % del S&P 500 bajo su VI es < 30 % (caro) o < 50 % (normal)
+    "TAE_BOND_SPREAD": 0.06,          # TAE mínima para COMPRAR = máx(MIN_TAE_BUY, bono 10a + 6 puntos)
+    "SECTOR_CHEAP_SHARE": 0.50,       # subsector "barato" si ≥ 50 % de sus empresas son COMPRAR/VIGILAR/REVISAR...
+    "SECTOR_CHEAP_MIN": 3,            # ...y tiene al menos 3 empresas: COMPRAR → VIGILAR salvo revisión con «sector revisado»
 
     # --- Datos ---
     "UST10_FALLBACK": 0.0425,         # rentabilidad del bono a 10 años si Yahoo falla
@@ -486,6 +511,28 @@ CIRCLE_SUB = [  # (texto contenido en el subsector, puntos) — el primero que c
 ]
 
 
+# Subsectores cuyo beneficio sigue el ciclo (crédito, vivienda, suscripción, materias primas, capex industrial,
+# viajes). Se tratan siempre como cíclicos: OE y BPA normalizados a la media del ciclo y MS_CYCLICAL_EXTRA de
+# margen. Texto contenido en el subsector GICS.
+CYCLICAL_SUBS = [
+    "Homebuilding", "Building Products", "Construction Materials", "Construction & Engineering",
+    "Construction Machinery", "Agricultural & Farm Machinery", "Industrial Machinery",
+    "Property & Casualty Insurance", "Reinsurance", "Multi-line Insurance",
+    "Diversified Banks", "Regional Banks", "Consumer Finance", "Investment Banking & Brokerage",
+    "Commercial & Residential Mortgage Finance",
+    "Automobile Manufacturers", "Automotive Parts", "Oil & Gas", "Integrated Oil & Gas",
+    "Commodity Chemicals", "Specialty Chemicals", "Fertilizers", "Steel", "Copper", "Gold", "Aluminum",
+    "Paper & Plastic Packaging", "Metal, Glass & Plastic Containers",
+    "Semiconductor", "Passenger Airlines", "Hotels, Resorts & Cruise Lines", "Casinos",
+    "Leisure Products", "Cargo Ground Transportation", "Air Freight",
+]
+
+
+def is_cyclical_sub(sub):
+    s = str(sub)
+    return any(k in s for k in CYCLICAL_SUBS)
+
+
 def circle_prior(sector, sub):
     for key, pts in CIRCLE_SUB:
         if key in str(sub):
@@ -588,6 +635,21 @@ def dcf_value(oe0, g, cfg, r=None):
     return pv + tv / (1 + r) ** 10
 
 
+def classify(price, iv, buy_price, tae, tae_min, cfg):
+    """Señal por precio para una empresa valorable (ni DESCARTAR ni REVISAR)."""
+    if price <= buy_price and (tae is None or tae >= tae_min):
+        return "COMPRAR"
+    if price <= buy_price * (1 + cfg["WATCH_BAND"]):
+        return "VIGILAR"
+    if price >= iv * cfg["OVERVALUED"]:
+        return "SOBREVALORADA"
+    return "CARO"
+
+
+def is_anomalous(ms_now, oe_yield, cfg):
+    return (_ok(ms_now) and ms_now > cfg["ANOMALY_MS"]) or (_ok(oe_yield) and oe_yield > cfg["ANOMALY_OE_YIELD"])
+
+
 def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     """meta: dict(ticker, empresa, sector, subsector, fuente). panel: DataFrame anual.
     mkt: dict(price, market_cap, shares_out, trailing_pe, analistas...). Devuelve una fila (dict)."""
@@ -665,7 +727,7 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     stab_series = roic if (neg_equity or len(roe) < 3) else roe
     stab = float(stab_series.std() * 100) if len(stab_series) >= 3 else None
     circle = circle_prior(meta["sector"], meta["subsector"])
-    cyclical = (drops is not None and drops >= cfg["CYCLICAL_DROPS"]) or circle <= 1
+    cyclical = (drops is not None and drops >= cfg["CYCLICAL_DROPS"]) or circle <= 1 or is_cyclical_sub(meta["subsector"])
 
     f1_items = [
         (bracket(frac_profit, [(1.0, 5), (0.9, 4), (0.8, 3), (0.7, 2)]) if n >= 3 else None, 5),
@@ -754,9 +816,10 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     sh_cagr = cagr(shv.iloc[0], shv.iloc[-1], shv.index[-1] - shv.index[0]) if len(shv) >= 4 else None
     ni3 = ni.tail(3).mean()
     debt_last = p["lt_debt"].iloc[-1] if len(p) else np.nan
+    debt_missing = False
     if not _ok(debt_last) and p["assets"].notna().any() and not fin:
-        debt_last = 0.0
-        alerts.append("Deuda LP no reportada en XBRL: se asume 0, verificar")
+        debt_missing = True
+        alerts.append("Deuda LP no reportada en XBRL: sin caja neta en el VI ni puntos de deuda; verificar en el 10-K")
     if not _ok(debt_last):
         debt_years = None
     elif debt_last <= 0:
@@ -798,6 +861,11 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
         if oe_cycle < oe3:
             oe3 = oe_cycle
             alerts.append("Cíclica: beneficios normalizados a la media del ciclo")
+    if fin and _ok(oe3) and _ok(roe_avg) and len(eq.dropna()) and _ok(eq.dropna().iloc[-1]) and eq.dropna().iloc[-1] > 0:
+        oe_roe = roe_avg * float(eq.dropna().iloc[-1])  # beneficio normal: ROE medio del periodo × patrimonio actual
+        if 0 < oe_roe < oe3:
+            oe3 = oe_roe
+            alerts.append("Financiera: OE normalizada con el ROE medio × patrimonio")
     oe_ps = (oe3 / shares_basis) if (_ok(oe3) and shares_basis) else None
 
     g_cands = [x for x in [eps_cagr, mkt.get("growth_5y")] if _ok(x)]
@@ -809,12 +877,13 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     else:
         g = 0.0
         alerts.append("Sin crecimiento estimable: g = 0")
-    g = float(np.clip(g, 0.0, cfg["MAX_GROWTH"]))
+    g_cap = cfg["MAX_GROWTH_WIDE_MOAT"] if str(meta.get("foso_rev", "")).strip().lower().startswith("amplio") else cfg["MAX_GROWTH"]
+    g = float(np.clip(g, 0.0, g_cap))
 
     iv = None
     if _ok(oe_ps) and oe_ps > 0:
         iv = dcf_value(oe_ps, g, cfg, r_disc)
-        if not fin and shares_basis:
+        if not fin and shares_basis and not debt_missing:
             net_cash = (p["cash"].fillna(0).iloc[-1] + p["st_inv"].fillna(0).iloc[-1] - (debt_last if _ok(debt_last) else 0))
             if net_cash > 0:
                 iv += net_cash / shares_basis
@@ -835,7 +904,8 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
         pe_term = float(np.clip(pe_hist, cfg["PE_TERMINAL_FLOOR"], cfg["PE_TERMINAL_CAP"]))
         payout = float(np.clip((dps / eps).tail(3).mean(), 0, 1)) if (dps / eps).tail(3).notna().any() else 0.0
         e, divs = eps_base, 0.0
-        for gr in growth_path(g, cfg["TERMINAL_GROWTH"]):
+        g_tae = min(g, cfg["MAX_GROWTH_TAE"])  # segunda opinión independiente del VI
+        for gr in growth_path(g_tae, cfg["TERMINAL_GROWTH"]):
             e *= 1 + gr
             divs += e * payout
         future = e * pe_term + divs
@@ -861,6 +931,8 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
         clase, ms_req = "Buena", cfg["MS_GOOD"]
     else:
         clase, ms_req = "Mediocre", None
+    if ms_req is not None and cyclical:
+        ms_req += cfg["MS_CYCLICAL_EXTRA"]  # cíclica: más margen para no comprar en el pico
 
     hard = []
     if n < 5:
@@ -883,18 +955,11 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     elif not _ok(iv):
         signal = "REVISAR"
         alerts.append("Owner earnings ≤ 0: no valorable por flujos")
-    elif price <= buy_price and (tae is None or tae >= cfg["MIN_TAE_BUY"]):
-        signal = "COMPRAR"
-    elif price <= buy_price * (1 + cfg["WATCH_BAND"]):
-        signal = "VIGILAR"
-    elif price >= iv * cfg["OVERVALUED"]:
-        signal = "SOBREVALORADA"
     else:
-        signal = "CARO"
-    if signal == "COMPRAR" and ((_ok(ms_now) and ms_now > cfg["ANOMALY_MS"]) or
-                                (_ok(oe_yield) and oe_yield > cfg["ANOMALY_OE_YIELD"])):
-        signal = "REVISAR"
-        alerts.append("Valoración anómala: verificar datos en el 10-K antes de comprar")
+        # Señal provisional: apply_market_rules la recalcula con el margen del régimen y la TAE mínima del día.
+        signal = classify(price, iv, buy_price, tae, cfg["MIN_TAE_BUY"], cfg)
+        if signal == "COMPRAR" and is_anomalous(ms_now, oe_yield, cfg):
+            signal = "REVISAR"
 
     # ----- Analistas (informativo, 0 puntos) -----
     tm = mkt.get("target_mean")
@@ -910,6 +975,10 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
             if (d - TODAY).days <= 7:
                 alerts.append("Resultados en ≤ 7 días: el VI puede cambiar")
 
+    # Datos sin redondear para las reglas de mercado, sector e histéresis (no se exportan)
+    row.update({"_iv": iv, "_ms_base": ms_req, "_tae": tae, "_ms_now": ms_now, "_oey": oe_yield,
+                "_debt_missing": debt_missing, "_rev_vigente": bool(meta.get("rev_vigente")),
+                "_valued": bool(not hard and clase != "Mediocre" and _ok(price) and _ok(iv) and _ok(buy_price))})
     row.update({
         "Puntuación": _rnd(score, 1), "Calidad": _rnd(quality, 1), "Clase": clase,
         "F1 Comprensible": _rnd(F1, 1), "F2 Foso": _rnd(F2, 1), "F3 Dirección": _rnd(F3, 1), "F4 Precio": _rnd(F4, 1),
@@ -940,6 +1009,59 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
 
 
 # =====================================================================
+# 4b. RÉGIMEN DE MERCADO (margen extra y TAE mínima del día)
+# =====================================================================
+def _is_true(v):
+    return str(v) == "True"
+
+
+def market_regime(df, cfg):
+    """% del S&P 500 que cotiza bajo su VI → MS extra. Buffett no predice el mercado, pero sube el listón cuando está caro."""
+    v = df[df["_iv"].notna() & df["Precio"].notna()] if "_iv" in df.columns else df.iloc[0:0]
+    v = v[v["_iv"] > 0]
+    pct = float((v["Precio"] < v["_iv"]).mean()) if len(v) else None
+    extra = 0.0
+    if pct is not None:
+        for thr, ex in cfg["REGIME_MS"]:
+            if pct < thr:
+                extra = ex
+                break
+    name = None if pct is None else ("Caro" if pct < 0.30 else ("Normal" if pct < 0.50 else "Barato"))
+    return pct, extra, name
+
+
+def apply_market_rules(df, cfg, ust10):
+    """Recalcula margen exigido, precio de compra y señal con el régimen del día y la TAE mínima ligada al bono."""
+    df = df.copy()
+    pct, extra, name = market_regime(df, cfg)
+    tae_min = max(cfg["MIN_TAE_BUY"], (ust10 or 0) + cfg["TAE_BOND_SPREAD"])
+    for i, r in df.iterrows():
+        if not _is_true(r.get("_valued")):
+            continue
+        ms_req = float(r["_ms_base"]) + extra
+        iv, price = float(r["_iv"]), float(r["Precio"])
+        buy = iv * (1 - ms_req)
+        tae = r["_tae"] if _ok(r["_tae"]) else None
+        sig = classify(price, iv, buy, tae, tae_min, cfg)
+        al = [a for a in str(r.get("Alertas") or "").split("; ") if a and a != "nan"]
+        if sig == "COMPRAR" and is_anomalous(r["_ms_now"], r["_oey"], cfg):
+            sig = "REVISAR"
+            al.append("Valoración anómala: verificar datos en el 10-K antes de comprar")
+        elif sig == "COMPRAR" and _is_true(r.get("_debt_missing")) and not _is_true(r.get("_rev_vigente")):
+            sig = "REVISAR"
+            al.append("Deuda no reportada: verificarla en el 10-K antes de comprar (una revisión vigente lo desbloquea)")
+        df.at[i, "Señal"] = sig
+        df.at[i, "MS exigido %"] = _pct(ms_req, 0)
+        df.at[i, "Precio de compra"] = _rnd(buy)
+        df.at[i, "Dist. a precio compra %"] = _pct(price / buy - 1) if buy > 0 else None
+        df.at[i, "Alertas"] = "; ".join(dict.fromkeys(al))
+    df["_tae_min"] = tae_min
+    info = {"Régimen": name, "% bajo VI (régimen)": _pct(pct) if pct is not None else None,
+            "MS extra régimen (pp)": round(extra * 100, 1), "TAE mínima COMPRAR %": _pct(tae_min, 2)}
+    return df, info
+
+
+# =====================================================================
 # 5. REVISIONES CUALITATIVAS (memoria del agente)
 # =====================================================================
 REVIEW_COLS = ["ticker", "fecha", "circulo", "foso", "direccion", "ajuste", "motivo"]
@@ -963,12 +1085,15 @@ def weight_for(score):
     return "8–10 %" if score >= 80 else ("5–7 %" if score >= 70 else "3–5 %")
 
 
-def apply_reviews(df, reviews, cfg, data_date):
-    """Añade Foso, Ajuste, Punt. final y Revisado; aplica los topes de señal del juicio cualitativo."""
+def apply_reviews(df, reviews, cfg, data_date, prev=None):
+    """Añade Foso, Ajuste, Punt. final y Revisado; aplica los topes de señal del juicio cualitativo,
+    la regla de sector y la histéresis frente a la señal del día anterior (prev: Ticker → Señal)."""
     df = df.copy()
-    for c in ["Foso", "Ajuste", "Revisado", "Revisión caducada"]:
+    for c in ["Foso", "Ajuste", "Revisado", "Revisión caducada", "Subsector barato"]:
         df[c] = None
     df["Punt. final"] = df["Puntuación"]
+    capped = set()          # empresas con tope de señal: la histéresis no puede subirlas a COMPRAR
+    sector_ok = set()       # revisión vigente que dice «sector revisado»
     if len(reviews):
         today = pd.Timestamp(data_date)
         rv = reviews.set_index("ticker")
@@ -990,10 +1115,56 @@ def apply_reviews(df, reviews, cfg, data_date):
             if _ok(r["Puntuación"]):
                 df.at[i, "Punt. final"] = round(float(r["Puntuación"]) + adj, 1)
             circ, dire, foso = x["circulo"].strip().lower(), x["direccion"].strip().lower(), x["foso"].strip().lower()
+            if age <= cfg["REVIEW_MAX_DAYS"] and "sector revisado" in str(x["motivo"]).lower():
+                sector_ok.add(t)
             if circ.startswith("fuera") or dire.startswith("no fiable"):
                 df.at[i, "Señal"] = "DESCARTAR"
-            elif foso.startswith("ninguno") and r["Señal"] == "COMPRAR":
-                df.at[i, "Señal"] = "VIGILAR"
+            elif foso.startswith("ninguno") or foso.startswith("erosionado"):
+                capped.add(t)
+                if r["Señal"] == "COMPRAR":
+                    df.at[i, "Señal"] = "VIGILAR"
+    # Regla de sector: si la mitad o más de un subsector parece barata, la causa suele ser el sector (ciclo o
+    # disrupción), no la empresa. COMPRAR solo con una revisión vigente que diga «sector revisado».
+    cheap_mask = df["Señal"].isin(["COMPRAR", "VIGILAR", "REVISAR"])
+    for sub, g in df.groupby("Subsector"):
+        n, k = len(g), int(cheap_mask.loc[g.index].sum())
+        if n >= cfg["SECTOR_CHEAP_MIN"] and k / n >= cfg["SECTOR_CHEAP_SHARE"]:
+            for i in g.index:
+                df.at[i, "Subsector barato"] = f"{k}/{n}"
+                t = str(df.at[i, "Ticker"]).upper()
+                if t in sector_ok:
+                    continue
+                capped.add(t)
+                if df.at[i, "Señal"] == "COMPRAR":
+                    df.at[i, "Señal"] = "VIGILAR"
+                    df.at[i, "Alertas"] = "; ".join(x for x in [str(df.at[i, "Alertas"] or ""),
+                        f"Subsector barato ({k}/{n}): COMPRAR solo tras revisar el sector"] if x and x != "nan")
+
+    # Histéresis: el mismo precio no decide la entrada y la salida (menos avisos por ruido del Sr. Mercado)
+    if prev is not None and len(prev) and "_iv" in df.columns:
+        tae_min = float(df["_tae_min"].iloc[0]) if "_tae_min" in df.columns else cfg["MIN_TAE_BUY"]
+        for i, r in df.iterrows():
+            t = str(r["Ticker"]).upper()
+            before, now = prev.get(t), r["Señal"]
+            if before is None or now not in ("VIGILAR", "CARO") or not _is_true(r.get("_valued")):
+                continue
+            price, buy = r["Precio"], r["Precio de compra"]
+            if not (_ok(price) and _ok(buy) and buy > 0):
+                continue
+            note = None
+            tae_ok = (not _ok(r.get("_tae"))) or r["_tae"] >= tae_min
+            if (before == "COMPRAR" and t not in capped and tae_ok and price <= buy * (1 + cfg["HYST_BUY"])
+                    and not is_anomalous(r.get("_ms_now"), r.get("_oey"), cfg)):
+                new, note = "COMPRAR", "Histéresis: sigue COMPRAR hasta un 5 % sobre el precio de compra"
+            elif before == "VIGILAR" and now == "CARO" and price <= buy * (1 + cfg["WATCH_BAND"]) * (1 + cfg["HYST_WATCH"]):
+                new, note = "VIGILAR", "Histéresis: sigue VIGILAR hasta un 3 % sobre la banda"
+            elif (before in ("CARO", "SOBREVALORADA") and now == "VIGILAR"
+                  and price > buy * (1 + cfg["WATCH_BAND"]) * (1 - cfg["HYST_WATCH"])):
+                new, note = "CARO", "Histéresis: para pasar a VIGILAR tiene que bajar un 3 % más"
+            if note:
+                df.at[i, "Señal"] = new
+                df.at[i, "Alertas"] = "; ".join(x for x in [str(r["Alertas"] or ""), note] if x and x != "nan")
+
     df["Peso sugerido"] = [weight_for(s) if (sig == "COMPRAR" and _ok(s)) else ""
                            for s, sig in zip(df["Punt. final"], df["Señal"])]
     rm, up = df["Rec. media"], df["Upside analistas %"]
@@ -1023,7 +1194,8 @@ MAIN_COLS = [
     "Tendencia ROIC (pp)", "Tendencia margen bruto (pp)", "Crec. BPA %", "g usada %",
     "Capex/BN %", "Conversión FCF %", "Test dólar retenido", "CAGR acciones %", "Deuda/BN (años)",
     "SBC/FCF %", "Devengos %", "OE por acción", "PER salida", "Años historia", "Años con beneficio",
-    "Caídas ingresos >10%", "Cíclica", "Círculo (prior)", "Modo", "Subsector", "Filtros duros", "Alertas", "Fuente",
+    "Caídas ingresos >10%", "Cíclica", "Círculo (prior)", "Modo", "Subsector", "Subsector barato", "Filtros duros",
+    "Alertas", "Fuente",
 ]
 AGENT_COLS = [
     "Rank", "Ticker", "Empresa", "Sector", "Precio", "Punt. final", "Puntuación", "Ajuste", "Calidad", "Clase",
@@ -1031,7 +1203,7 @@ AGENT_COLS = [
     "Valor intrínseco", "Precio de compra", "MS actual %", "Dist. a precio compra %", "Upside VI %", "TAE 10a %",
     "OE yield %", "Obj. medio", "Upside analistas %", "Votos C/M/V", "Rec. media", "Sentimiento",
     "Próx. resultados", "Revisado", "Revisión caducada", "Tendencia ROIC (pp)", "Tendencia margen bruto (pp)",
-    "Cíclica", "Alertas",
+    "Cíclica", "Alertas", "Subsector", "Subsector barato", "MS exigido %",
 ]
 SIGNAL_ORDER = {"COMPRAR": 0, "VIGILAR": 1, "CARO": 2, "SOBREVALORADA": 3, "REVISAR": 4, "DESCARTAR": 5}
 
@@ -1046,7 +1218,7 @@ def rank_rows(df, data_date):
     return df[cols]
 
 
-def market_summary(df, ust10, data_date, n_universe, cfg, reviews_hash):
+def market_summary(df, ust10, data_date, n_universe, cfg, reviews_hash, regime=None):
     valid = df[df["Valor intrínseco"].notna() & df["Precio"].notna()]
     ratio = valid["Precio"] / valid["Valor intrínseco"]
     counts = df["Señal"].value_counts().to_dict()
@@ -1059,6 +1231,8 @@ def market_summary(df, ust10, data_date, n_universe, cfg, reviews_hash):
         "Revisiones aplicadas": int(df["Revisado"].notna().sum()),
         "Revisiones caducadas": int((df["Revisión caducada"] == "Sí").sum()),
         "Hash revisiones": reviews_hash,
+        **(regime or {}),
+        "Versión reglas": cfg["RULES_VERSION"],
     }
 
 
@@ -1169,10 +1343,13 @@ def run(cfg=CONFIG):
     session = get_session()
     rhash = _file_hash(reviews_path)
     prev_file = os.path.join(cfg["OUTPUT_DIR"], "mercado.json")
-    if os.path.exists(prev_file) and not cfg["FORCE"]:
+    prev = {}
+    if os.path.exists(prev_file):
         with open(prev_file, encoding="utf-8") as f:
             prev = json.load(f)
-        if prev.get("Fecha datos") == session and prev.get("Hash revisiones", "") == rhash:
+    if prev and not cfg["FORCE"]:
+        if (prev.get("Fecha datos") == session and prev.get("Hash revisiones", "") == rhash
+                and prev.get("Versión reglas") == cfg["RULES_VERSION"]):
             log(f"La sesión {session} ya está calculada y las revisiones no han cambiado. Nada que hacer.")
             _gh_output(False)
             return None
@@ -1199,6 +1376,11 @@ def run(cfg=CONFIG):
     an = get_analysts(tickers, cfg)
 
     log("5/6 Puntuación Buffett")
+    reviews = load_reviews(reviews_path)
+    rv_foso, rv_vig = {}, {}
+    for _, x in reviews.iterrows():
+        rv_foso[x["ticker"]] = x["foso"]
+        rv_vig[x["ticker"]] = (pd.Timestamp(data_date) - x["fecha"]).days <= cfg["REVIEW_MAX_DAYS"]
     rows = []
     for _, u in uni.iterrows():
         tk = u["yf"]
@@ -1220,7 +1402,8 @@ def run(cfg=CONFIG):
             for d, v in sp[sp > 0].items():
                 sby[d.year] = sby.get(d.year, 1.0) * float(v)
         meta = {"ticker": u["ticker"], "empresa": u["empresa"], "sector": u["sector"],
-                "subsector": u["subsector"], "fuente": fuente}
+                "subsector": u["subsector"], "fuente": fuente,
+                "foso_rev": rv_foso.get(str(u["ticker"]).upper(), ""), "rev_vigente": rv_vig.get(str(u["ticker"]).upper(), False)}
         try:
             rows.append(compute_company(meta, panel, mkt, ust10, mpx, sby, cfg))
         except Exception as e:  # noqa: BLE001
@@ -1228,10 +1411,20 @@ def run(cfg=CONFIG):
                          "Subsector": u["subsector"], "Señal": "REVISAR", "Puntuación": None,
                          "Alertas": f"Error de cálculo: {e}"})
 
-    log("6/6 Revisiones cualitativas y salidas")
-    df = apply_reviews(pd.DataFrame(rows), load_reviews(reviews_path), cfg, data_date)
+    log("6/6 Régimen, revisiones cualitativas, histéresis y salidas")
+    df, regime = apply_market_rules(pd.DataFrame(rows), cfg, ust10)
+    prev_sig = None
+    hist_dir = os.path.join(cfg["OUTPUT_DIR"], "historico")
+    if prev.get("Versión reglas") == cfg["RULES_VERSION"] and os.path.isdir(hist_dir):
+        olds = sorted(f for f in os.listdir(hist_dir) if f.endswith(".csv") and f[:10] < data_date)
+        if olds:
+            o = pd.read_csv(os.path.join(hist_dir, olds[-1]), encoding="utf-8-sig")
+            prev_sig = dict(zip(o["Ticker"].astype(str).str.upper(), o["Señal"]))
+    else:
+        log("  histéresis desactivada hoy: el día anterior se calculó con otras reglas")
+    df = apply_reviews(df, reviews, cfg, data_date, prev_sig)
     df = rank_rows(df, data_date)
-    summary = market_summary(df, ust10, data_date, len(uni), cfg, rhash)
+    summary = market_summary(df, ust10, data_date, len(uni), cfg, rhash, regime)
     changes = changes_vs_previous(df, os.path.join(cfg["OUTPUT_DIR"], "historico"), data_date)
     export(df, summary, changes, cfg, data_date)
     log(f"Listo en {(time.time() - t0) / 60:.1f} min")
