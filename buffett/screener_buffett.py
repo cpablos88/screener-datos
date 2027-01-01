@@ -22,12 +22,12 @@
 #
 # **Reglas 2027-01 («moderado revisado», pestaña 6 del documento de reglas):**
 # - Crecimiento de los años 1–5 con tope del 10 % (12 % solo con foso Amplio en la revisión vigente).
-# - La TAE a 10 años usa su propia g = mín(g, 8 %): segunda opinión independiente del VI.
+# - La TAE a 10 años usa g = mín(g, 10 %) (MAX_GROWTH_TAE; el 1-ene-2027 se calibró desde el 8 %).
 # - Deuda LP sin reportar: no se suma caja neta, la deuda no puntúa y COMPRAR pasa a REVISAR sin revisión vigente.
 # - Cíclicas también por subsector (CYCLICAL_SUBS): OE y BPA normalizados y +10 pp de margen exigido.
 # - Financieras: OE = mín(beneficio medio de 3 años, ROE medio × patrimonio actual).
 # - Régimen: +5 pp de margen si menos del 30 % del S&P 500 cotiza bajo su VI (+2,5 pp si menos del 50 %);
-#   TAE mínima para COMPRAR = máx(10 %, bono a 10 años + 6 puntos).
+#   TAE mínima para COMPRAR = máx(10 %, bono a 10 años + 5 puntos) (calibrado el 1-ene-2027 desde + 6).
 # - Foso «Erosionado» en la revisión: máximo VIGILAR, como Ninguno.
 # - Subsector barato (≥ 50 % de sus empresas COMPRAR/VIGILAR/REVISAR, mínimo 3): COMPRAR → VIGILAR salvo
 #   revisión vigente con «sector revisado» en el motivo.
@@ -61,7 +61,7 @@ CONFIG = {
     "TERMINAL_GROWTH": 0.03,          # crecimiento perpetuo a partir del año 10
     "MAX_GROWTH": 0.10,               # tope al crecimiento usado en los años 1–5 (prudencia Buffett; antes 0,12)
     "MAX_GROWTH_WIDE_MOAT": 0.12,     # tope solo si la revisión vigente del agente dice foso Amplio
-    "MAX_GROWTH_TAE": 0.08,           # la TAE a 10 años usa su propia g = mín(g, este tope): segunda opinión independiente
+    "MAX_GROWTH_TAE": 0.10,           # tope de g en la TAE a 10 años (calibrado el 1-ene-2027: con 0,08 y bono + 6 solo salían 2 COMPRAR)
     "PE_TERMINAL_CAP": 20.0,          # PER máximo de salida en el método de TAE a 10 años
     "PE_TERMINAL_FLOOR": 8.0,
     "TARGET_RETURN": 0.15,            # rentabilidad para "Precio para 15%"
@@ -88,7 +88,7 @@ CONFIG = {
     # --- Régimen de mercado y sector (enero de 2027) ---
     "RULES_VERSION": "2027-01",       # cambia al cambiar las reglas: la histéresis no mira días calculados con otras
     "REGIME_MS": [(0.30, 0.05), (0.50, 0.025)],  # MS extra si el % del S&P 500 bajo su VI es < 30 % (caro) o < 50 % (normal)
-    "TAE_BOND_SPREAD": 0.06,          # TAE mínima para COMPRAR = máx(MIN_TAE_BUY, bono 10a + 6 puntos)
+    "TAE_BOND_SPREAD": 0.05,          # TAE mínima para COMPRAR = máx(MIN_TAE_BUY, bono 10a + 5 puntos) (calibrado el 1-ene-2027; antes + 6)
     "SECTOR_CHEAP_SHARE": 0.50,       # subsector "barato" si ≥ 50 % de sus empresas son COMPRAR/VIGILAR/REVISAR...
     "SECTOR_CHEAP_MIN": 3,            # ...y tiene al menos 3 empresas: COMPRAR → VIGILAR salvo revisión con «sector revisado»
 
