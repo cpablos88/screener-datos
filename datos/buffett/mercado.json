@@ -1,6 +1,6 @@
 {
  "Fecha datos": "2026-12-31",
- "Generado (UTC)": "2027-01-01T06:42:00+00:00",
+ "Generado (UTC)": "2027-01-01T08:26:18+00:00",
  "Bono 10a %": 5.2,
  "Tasa descuento %": 10.2,
  "Empresas universo": 503,
@@ -8,11 +8,11 @@
  "Con valor intrínseco": 451,
  "Mediana Precio/VI": 1.66,
  "% cotizando bajo VI": 24.2,
- "Nº COMPRAR": 2,
- "Nº VIGILAR": 35,
+ "Nº COMPRAR": 5,
+ "Nº VIGILAR": 30,
  "Nº CARO": 85,
  "Nº SOBREVALORADA": 150,
- "Nº REVISAR": 5,
+ "Nº REVISAR": 7,
  "Nº DESCARTAR": 226,
  "Revisiones aplicadas": 12,
  "Revisiones caducadas": 0,
@@ -20,6 +20,6 @@
  "Régimen": "Caro",
  "% bajo VI (régimen)": 24.2,
  "MS extra régimen (pp)": 5.0,
- "TAE mínima COMPRAR %": 11.2,
+ "TAE mínima COMPRAR %": 10.2,
  "Versión reglas": "2027-01"
 }
