@@ -69,8 +69,8 @@
    "valor": 0.8934,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": 0.0751,
-   "cambio_largo": -0.0334,
+   "cambio_corto": 0.075,
+   "cambio_largo": -0.0335,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.16,
@@ -82,7 +82,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "putcall",
@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14545.0,
+   "valor": 14543.0,
    "fecha": "2026-12-31",
    "unidad": "neto",
    "cambio_corto": -456.0,
    "cambio_largo": -254.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15487.0,
-   "min_1a": 12314.0,
+   "max_1a": 15486.0,
+   "min_1a": 12313.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -405,7 +405,7 @@
    "valor": 1.6791,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": 0.1838,
+   "cambio_corto": 0.1837,
    "cambio_largo": 0.1619,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
@@ -415,10 +415,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de los futuros (COMEX / Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$COPPER:$GOLD",
-   "estado": "ambar",
+   "estado": "verde",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y sobre la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "icsa",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T02:38:03+00:00"
+   "value": "2027-01-01T02:43:46+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -513,7 +513,7 @@
   },
   {
    "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "cobre_oro, cobre_oro_ma200"
+   "value": "vix3m, vix_ratio"
   }
  ]
 }
