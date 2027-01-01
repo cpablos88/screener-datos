@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14545.0,
+   "valor": 14543.0,
    "fecha": "2026-12-31",
    "unidad": "neto",
    "cambio_corto": -456.0,
    "cambio_largo": -254.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15487.0,
-   "min_1a": 12314.0,
+   "max_1a": 15486.0,
+   "min_1a": 12313.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -292,7 +292,7 @@
    "estado": "ambar",
    "extremo": "",
    "nota": "+2.6 % en 21 sesiones",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   },
   {
    "id": "nfci",
@@ -483,7 +483,7 @@
    "fecha": "2026-12-31",
    "unidad": "pts",
    "cambio_corto": -600.6797,
-   "cambio_largo": -259.4101,
+   "cambio_largo": -259.4102,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 31224.4707,
@@ -495,13 +495,13 @@
    "estado": "rojo",
    "extremo": "",
    "nota": "bajo su media de 50 y bajo la de 200",
-   "actualizado_hoy": false
+   "actualizado_hoy": true
   }
  ],
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T15:24:36+00:00"
+   "value": "2027-01-01T18:59:00+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -513,7 +513,7 @@
   },
   {
    "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "ndx, ndx_ma200, ndx_ma50"
+   "value": "dxy, dxy_ma200"
   }
  ]
 }
