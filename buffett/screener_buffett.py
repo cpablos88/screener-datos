@@ -727,7 +727,11 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     stab_series = roic if (neg_equity or len(roe) < 3) else roe
     stab = float(stab_series.std() * 100) if len(stab_series) >= 3 else None
     circle = circle_prior(meta["sector"], meta["subsector"])
-    cyclical = (drops is not None and drops >= cfg["CYCLICAL_DROPS"]) or circle <= 1 or is_cyclical_sub(meta["subsector"])
+    # Cíclica «clásica» (ventas que caen a menudo o materias primas): beneficio = media del ciclo.
+    # Cíclica por subsector: margen (o ROE) medio del ciclo sobre el tamaño actual, para no castigar el crecimiento.
+    cyc_legacy = (drops is not None and drops >= cfg["CYCLICAL_DROPS"]) or circle <= 1
+    cyc_sub = is_cyclical_sub(meta["subsector"])
+    cyclical = cyc_legacy or cyc_sub
 
     f1_items = [
         (bracket(frac_profit, [(1.0, 5), (0.9, 4), (0.8, 3), (0.7, 2)]) if n >= 3 else None, 5),
@@ -856,11 +860,19 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
             alerts.append("SBC no disponible: owner earnings sin restar SBC")
     oe_v = oe_series.dropna()
     oe3 = oe_v.tail(3).mean() if len(oe_v) else None
-    if cyclical and len(oe_v) >= 5 and _ok(oe3):
+    if cyc_legacy and len(oe_v) >= 5 and _ok(oe3):
         oe_cycle = oe_v.mean()  # media del ciclo completo (hasta 10 años)
         if oe_cycle < oe3:
             oe3 = oe_cycle
             alerts.append("Cíclica: beneficios normalizados a la media del ciclo")
+    elif cyc_sub and not fin and len(oe_v) >= 5 and _ok(oe3):
+        m_oe = (oe_series / rev.where(rev > 0)).dropna()
+        rv3 = rev.dropna().tail(3).mean()
+        if len(m_oe) >= 5 and _ok(rv3) and rv3 > 0:
+            oe_norm = float(m_oe.mean()) * float(rv3)  # margen medio del ciclo × ventas actuales
+            if oe_norm < oe3:
+                oe3 = oe_norm
+                alerts.append("Cíclica: OE normalizada con el margen medio del ciclo")
     if fin and _ok(oe3) and _ok(roe_avg) and len(eq.dropna()) and _ok(eq.dropna().iloc[-1]) and eq.dropna().iloc[-1] > 0:
         oe_roe = roe_avg * float(eq.dropna().iloc[-1])  # beneficio normal: ROE medio del periodo × patrimonio actual
         if 0 < oe_roe < oe3:
@@ -891,8 +903,17 @@ def compute_company(meta, panel, mkt, ust10, monthly_px, splits_by_year, cfg):
     # TAE esperada a 10 años (método BPA × PER de salida + dividendos)
     tae, price_15 = None, None
     eps_base = eps_v.iloc[-1] if len(eps_v) else None
-    if cyclical and len(eps_v) >= 5 and _ok(eps_base):
+    if cyc_legacy and len(eps_v) >= 5 and _ok(eps_base):
         eps_base = min(eps_base, float(eps_v.mean()))
+    elif cyc_sub and len(eps_v) >= 5 and _ok(eps_base) and eps_base > 0:
+        if fin:
+            eqv, shv_ = eq.dropna(), sh.dropna()
+            if _ok(roe_avg) and len(eqv) and len(shv_) and shv_.iloc[-1] > 0:
+                eps_base = min(eps_base, roe_avg * float(eqv.iloc[-1]) / float(shv_.iloc[-1]))  # ROE medio × valor contable
+        else:
+            nm_s = (ni / rev.where(rev > 0)).dropna()
+            if len(nm_s) >= 5 and nm_s.iloc[-1] > 0:
+                eps_base = eps_base * min(1.0, float(nm_s.mean()) / float(nm_s.iloc[-1]))  # margen neto medio del ciclo
     if _ok(eps_base) and eps_base > 0 and _ok(price) and price > 0:
         pes = []
         if monthly_px is not None:
