@@ -1216,7 +1216,7 @@ MAIN_COLS = [
     "Capex/BN %", "Conversión FCF %", "Test dólar retenido", "CAGR acciones %", "Deuda/BN (años)",
     "SBC/FCF %", "Devengos %", "OE por acción", "PER salida", "Años historia", "Años con beneficio",
     "Caídas ingresos >10%", "Cíclica", "Círculo (prior)", "Modo", "Subsector", "Subsector barato", "Filtros duros",
-    "Alertas", "Fuente",
+    "Alertas", "Fuente", "Versión reglas",
 ]
 AGENT_COLS = [
     "Rank", "Ticker", "Empresa", "Sector", "Precio", "Punt. final", "Puntuación", "Ajuste", "Calidad", "Clase",
@@ -1224,7 +1224,7 @@ AGENT_COLS = [
     "Valor intrínseco", "Precio de compra", "MS actual %", "Dist. a precio compra %", "Upside VI %", "TAE 10a %",
     "OE yield %", "Obj. medio", "Upside analistas %", "Votos C/M/V", "Rec. media", "Sentimiento",
     "Próx. resultados", "Revisado", "Revisión caducada", "Tendencia ROIC (pp)", "Tendencia margen bruto (pp)",
-    "Cíclica", "Alertas", "Subsector", "Subsector barato", "MS exigido %",
+    "Cíclica", "Alertas", "Subsector", "Subsector barato", "MS exigido %", "Versión reglas",
 ]
 SIGNAL_ORDER = {"COMPRAR": 0, "VIGILAR": 1, "CARO": 2, "SOBREVALORADA": 3, "REVISAR": 4, "DESCARTAR": 5}
 
@@ -1235,6 +1235,7 @@ def rank_rows(df, data_date):
     df = df.sort_values(["_d", "Punt. final"], ascending=[True, False]).drop(columns="_d").reset_index(drop=True)
     df.insert(0, "Rank", range(1, len(df) + 1))
     df.insert(0, "Fecha datos", data_date)
+    df["Versión reglas"] = CONFIG["RULES_VERSION"]
     cols = ["Fecha datos"] + [c for c in MAIN_COLS if c in df.columns]
     return df[cols]
 
@@ -1436,12 +1437,12 @@ def run(cfg=CONFIG):
     df, regime = apply_market_rules(pd.DataFrame(rows), cfg, ust10)
     prev_sig = None
     hist_dir = os.path.join(cfg["OUTPUT_DIR"], "historico")
-    if prev.get("Versión reglas") == cfg["RULES_VERSION"] and os.path.isdir(hist_dir):
-        olds = sorted(f for f in os.listdir(hist_dir) if f.endswith(".csv") and f[:10] < data_date)
-        if olds:
-            o = pd.read_csv(os.path.join(hist_dir, olds[-1]), encoding="utf-8-sig")
+    olds = sorted(f for f in os.listdir(hist_dir) if f.endswith(".csv") and f[:10] < data_date) if os.path.isdir(hist_dir) else []
+    if olds:
+        o = pd.read_csv(os.path.join(hist_dir, olds[-1]), encoding="utf-8-sig")
+        if "Versión reglas" in o.columns and str(o["Versión reglas"].iloc[0]) == cfg["RULES_VERSION"]:
             prev_sig = dict(zip(o["Ticker"].astype(str).str.upper(), o["Señal"]))
-    else:
+    if prev_sig is None:
         log("  histéresis desactivada hoy: el día anterior se calculó con otras reglas")
     df = apply_reviews(df, reviews, cfg, data_date, prev_sig)
     df = rank_rows(df, data_date)
