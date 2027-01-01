@@ -1,9 +1,9 @@
 {
  "sesion": "2026-12-31",
- "generado": "2026-12-31T22:34:15+00:00",
+ "generado": "2027-01-01T01:38:05+00:00",
  "estados": {
-  "verde": 8,
-  "ambar": 5,
+  "verde": 9,
+  "ambar": 4,
   "rojo": 5,
   "sin_dato": 7
  },
@@ -11,7 +11,7 @@
  "series_conservadas": [],
  "banderas": {
   "spx_vs_max_1a_pct": -7.08,
-  "ad_vs_max_1a": -944.0,
+  "ad_vs_max_1a": -559.0,
   "spx_vs_min_3m_pct": 5.4,
   "vix_max_3m": 35.89
  }

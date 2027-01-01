@@ -1,1 +1,1 @@
-macro 2026-12-31: 8 verde, 5 ámbar, 5 rojo
+macro 2026-12-31: 9 verde, 4 ámbar, 5 rojo
