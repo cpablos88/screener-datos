@@ -171,15 +171,15 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14543.0,
+   "valor": 14546.0,
    "fecha": "2026-12-31",
    "unidad": "neto",
    "cambio_corto": -456.0,
    "cambio_largo": -254.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15486.0,
-   "min_1a": 12313.0,
+   "max_1a": 15488.0,
+   "min_1a": 12315.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -352,10 +352,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://stockcharts.com/sc3/ui/?s=$SOX:$SPX",
-   "estado": "rojo",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "bajo su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "iwm_spy",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T05:42:53+00:00"
+   "value": "2027-01-01T06:42:04+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "sox_spx, sox_spx_ma200"
   }
  ]
 }
