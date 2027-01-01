@@ -483,7 +483,7 @@
    "fecha": "2026-12-31",
    "unidad": "pts",
    "cambio_corto": -600.6797,
-   "cambio_largo": -259.4102,
+   "cambio_largo": -259.4101,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 31224.4707,
@@ -495,13 +495,13 @@
    "estado": "rojo",
    "extremo": "",
    "nota": "bajo su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "actualizado_hoy": false
   }
  ],
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T13:08:35+00:00"
+   "value": "2027-01-01T15:24:36+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "ndx, ndx_ma200, ndx_ma50"
   }
  ]
 }
