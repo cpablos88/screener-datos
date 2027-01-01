@@ -69,8 +69,8 @@
    "valor": 0.8934,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": 0.075,
-   "cambio_largo": -0.0335,
+   "cambio_corto": 0.0751,
+   "cambio_largo": -0.0334,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.16,
@@ -82,7 +82,7 @@
    "estado": "verde",
    "extremo": "",
    "nota": "",
-   "actualizado_hoy": false
+   "actualizado_hoy": true
   },
   {
    "id": "putcall",
@@ -108,11 +108,11 @@
   {
    "id": "fg",
    "indicador": "Índice CNN Fear & Greed",
-   "valor": 40.7714,
-   "fecha": "2026-12-31",
+   "valor": 40.6857,
+   "fecha": "2027-01-01",
    "unidad": "0-100",
-   "cambio_corto": -10.9714,
-   "cambio_largo": 8.3143,
+   "cambio_corto": -11.7143,
+   "cambio_largo": -2.5143,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 71.1714,
@@ -276,14 +276,14 @@
   {
    "id": "dxy",
    "indicador": "Índice dólar (DXY)",
-   "valor": 107.447,
+   "valor": 107.44,
    "fecha": "2026-12-31",
    "unidad": "pts",
-   "cambio_corto": 1.077,
-   "cambio_largo": 2.727,
+   "cambio_corto": 1.07,
+   "cambio_largo": 2.72,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 107.447,
+   "max_1a": 107.44,
    "min_1a": 96.22,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -402,14 +402,14 @@
   {
    "id": "cobre_oro",
    "indicador": "Ratio cobre / oro (×1000)",
-   "valor": 1.6791,
+   "valor": 1.6631,
    "fecha": "2026-12-31",
    "unidad": "ratio",
-   "cambio_corto": 0.1837,
-   "cambio_largo": 0.1619,
+   "cambio_corto": 0.1677,
+   "cambio_largo": 0.1458,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 1.6791,
+   "max_1a": 1.6631,
    "min_1a": 1.1048,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
@@ -444,7 +444,7 @@
    "cambio_largo": 0.0333,
    "periodo_corto": "1 mes",
    "periodo_largo": "3 meses",
-   "max_1a": 0.3333,
+   "max_1a": 0.2,
    "min_1a": -0.0667,
    "sesiones_de_retraso": null,
    "frecuencia": "mensual",
@@ -479,11 +479,11 @@
   {
    "id": "ndx",
    "indicador": "Nasdaq 100 y su media de 200 sesiones",
-   "valor": 27264.3613,
+   "valor": 27264.3594,
    "fecha": "2026-12-31",
    "unidad": "pts",
-   "cambio_corto": -600.6777,
-   "cambio_largo": -259.4082,
+   "cambio_corto": -600.6797,
+   "cambio_largo": -259.4102,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 31224.4707,
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T02:43:46+00:00"
+   "value": "2027-01-01T05:42:53+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,10 +510,6 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
-  },
-  {
-   "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "vix3m, vix_ratio"
   }
  ]
 }

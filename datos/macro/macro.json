@@ -1,6 +1,6 @@
 {
  "sesion": "2026-12-31",
- "generado": "2027-01-01T02:43:46+00:00",
+ "generado": "2027-01-01T05:42:53+00:00",
  "estados": {
   "verde": 8,
   "ambar": 5,
@@ -8,12 +8,9 @@
   "sin_dato": 7
  },
  "errores": [
-  "Yahoo ^VIX3M: ValueError: sin datos suficientes"
+  "Tesoro 2027: HTTPError: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_tre"
  ],
- "series_conservadas": [
-  "vix3m",
-  "vix_ratio"
- ],
+ "series_conservadas": [],
  "banderas": {
   "spx_vs_max_1a_pct": -7.08,
   "ad_vs_max_1a": -943.0,
