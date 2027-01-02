@@ -171,7 +171,7 @@
   {
    "id": "ad_line",
    "indicador": "Línea avance-descenso del S&P 500 (acumulada)",
-   "valor": 14544.0,
+   "valor": 14543.0,
    "fecha": "2026-12-31",
    "unidad": "neto",
    "cambio_corto": -456.0,
@@ -226,10 +226,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://finance.yahoo.com/quote/RSP",
-   "estado": "ambar",
+   "estado": "verde",
    "extremo": "",
-   "nota": "",
-   "actualizado_hoy": false
+   "nota": "sobre su media de 50 y sobre la de 200",
+   "actualizado_hoy": true
   },
   {
    "id": "t10y2y",
@@ -322,7 +322,7 @@
    "fecha": "2026-12-31",
    "unidad": "ratio",
    "cambio_corto": -0.0103,
-   "cambio_largo": -0.0222,
+   "cambio_largo": -0.0223,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
    "max_1a": 1.6108,
@@ -333,8 +333,8 @@
    "web": "https://stockcharts.com/sc3/ui/?s=XLY:XLP",
    "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y bajo la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "sox_spx",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-02T01:22:26+00:00"
+   "value": "2027-01-02T01:30:49+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -513,7 +513,7 @@
   },
   {
    "label": "Series no actualizadas hoy (se conserva la última historia)",
-   "value": "rsp_spy, rsp_spy_ma200"
+   "value": "xly_xlp, xly_xlp_ma200"
   }
  ]
 }
