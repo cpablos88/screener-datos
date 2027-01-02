@@ -1,19 +1,23 @@
 {
  "sesion": "2026-12-31",
- "generado": "2027-01-02T02:00:52+00:00",
+ "generado": "2027-01-02T02:12:18+00:00",
  "estados": {
-  "verde": 8,
-  "ambar": 5,
+  "verde": 7,
+  "ambar": 6,
   "rojo": 5,
   "sin_dato": 7
  },
  "errores": [
-  "Tesoro 2027: HTTPError: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_tre"
+  "Tesoro 2027: HTTPError: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_tre",
+  "Yahoo RSP: ValueError: sin datos suficientes"
  ],
- "series_conservadas": [],
+ "series_conservadas": [
+  "rsp_spy",
+  "rsp_spy_ma200"
+ ],
  "banderas": {
   "spx_vs_max_1a_pct": -7.08,
-  "ad_vs_max_1a": -942.0,
+  "ad_vs_max_1a": -943.0,
   "spx_vs_min_3m_pct": 5.4,
   "vix_max_3m": 35.89
  }
