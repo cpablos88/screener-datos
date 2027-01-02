@@ -178,8 +178,8 @@
    "cambio_largo": -254.0,
    "periodo_corto": "5 sesiones",
    "periodo_largo": "21 sesiones",
-   "max_1a": 15487.0,
-   "min_1a": 12314.0,
+   "max_1a": 15486.0,
+   "min_1a": 12313.0,
    "sesiones_de_retraso": 0,
    "frecuencia": "diaria",
    "publicacion": "Al cierre; calculada con los 500 componentes (Yahoo)",
@@ -226,10 +226,10 @@
    "frecuencia": "diaria",
    "publicacion": "Al cierre de Nueva York (Yahoo)",
    "web": "https://finance.yahoo.com/quote/RSP",
-   "estado": "verde",
+   "estado": "ambar",
    "extremo": "",
-   "nota": "sobre su media de 50 y sobre la de 200",
-   "actualizado_hoy": true
+   "nota": "",
+   "actualizado_hoy": false
   },
   {
    "id": "t10y2y",
@@ -501,7 +501,7 @@
  "meta": [
   {
    "label": "Generado",
-   "value": "2027-01-01T22:39:21+00:00"
+   "value": "2027-01-02T01:22:26+00:00"
   },
   {
    "label": "Sesión de referencia",
@@ -510,6 +510,10 @@
   {
    "label": "Código",
    "value": "macro/macro.py en github.com/cpablos88/screener-datos"
+  },
+  {
+   "label": "Series no actualizadas hoy (se conserva la última historia)",
+   "value": "rsp_spy, rsp_spy_ma200"
   }
  ]
 }
